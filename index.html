@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#145236">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="농가넌">
+<title>농가넌</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
+<style>
+*{box-sizing:border-box}html{color-scheme:light;background:#f0f7f3}body{margin:0;color:#122d21;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}.layout{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}.card{width:100%;max-width:440px;padding:32px 24px 24px;text-align:center;background:#fff;border:1px solid #e0ece6;border-radius:28px;box-shadow:0 12px 45px #14523612}.icon{width:118px;height:118px;display:block;margin:0 auto 12px;border-radius:26px;border:1px solid #e0ece6}h1{margin:0;font-size:40px;letter-spacing:-.055em;font-weight:900;color:#145236;line-height:1.2}.sub{font-size:18px;font-weight:700;margin:6px 0 0;color:#3d5c4a}.slogan{font-size:17px;line-height:1.65;font-weight:750;margin:24px 0 6px}.friend{font-size:13px;color:#546e5e;margin:0 0 26px}.button{min-height:54px;width:100%;display:flex;justify-content:center;align-items:center;padding:14px;border:0;border-radius:14px;text-decoration:none;font:inherit;font-weight:750;cursor:pointer;background:#145236;color:#fff}.button:focus-visible{outline:3px solid #78bd99;outline-offset:3px}.secondary{margin-top:10px;background:#edf8f1;border:1px solid #b6dbc5;color:#145236}.button[hidden]{display:none}.guide{text-align:left;font-size:13px;margin-top:24px;padding:16px;border-top:1px solid #e0ece6;color:#486656}.guide strong{display:block;color:#145236;font-size:14px;margin-bottom:7px}.guide p{margin:6px 0}.note{margin:18px 0 0;color:#60776b;font-size:12px}.installed .guide{display:none}.installed #install{display:none}@media(max-width:360px){.layout{padding:14px}.card{padding:24px 16px 20px}h1{font-size:34px}.slogan{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="layout">
+<section class="card" aria-label="농가넌">
+<img class="icon" src="./icon-192.png" width="118" height="118" alt="농가넌">
+<h1>농가넌</h1>
+<p class="sub">AI 안심출하가이드</p>
+<p class="slogan">넌 분석에 집중해!<br>복잡한 계산은 내가 할게!</p>
+<p class="friend">안전성분석 담당자의 든든한 AI 친구</p>
+<a id="launch" class="button" href="https://script.google.com/macros/s/AKfycbzgWWPFVLXfV_8RbH6HmesARIxlAmH84hqISwabIfRPL7oZW0bUV5oxqjwt3l4yeSRoKQ/exec">농가넌 실행하기</a>
+<button id="install" class="button secondary" type="button" hidden>홈 화면에 설치</button>
+<div class="guide" id="guide">
+<strong>홈 화면에 아이콘 추가</strong>
+<p>Android · Chrome: 메뉴(⋮) → 홈 화면에 추가 / 앱 설치</p><p>iPhone · Safari: 공유 → 홈 화면에 추가</p>
+<p>설치할 때는 이 페이지에서 진행해 주세요.</p>
+</div>
+<p class="note">기존 농가넌 웹 앱으로 연결됩니다. 인터넷 연결이 필요합니다.</p>
+</section>
+</main>
+<script>
+(function(){
+  'use strict';
+  var promptEvent = null;
+  var install = document.getElementById('install');
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) document.body.classList.add('installed');
+  // Install only the launcher; opening the calculation app is a normal HTTPS navigation.
+  window.addEventListener('beforeinstallprompt',function(event){
+    event.preventDefault();
+    promptEvent=event;
+    if(!standalone) install.hidden=false;
+  });
+  install.addEventListener('click',async function(){
+    if(!promptEvent) return;
+    var event=promptEvent;promptEvent=null;install.hidden=true;
+    try { await event.prompt(); await event.userChoice; } catch (_) { /* browser menu is still available */ }
+  });
+  window.addEventListener('appinstalled',function(){install.hidden=true;promptEvent=null;});
+})();
+</script>
+</body>
+</html>
