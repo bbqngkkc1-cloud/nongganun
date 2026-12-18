@@ -238,6 +238,14 @@
       shareFallback();
     }
   });
+
+  // 런처 화면·아이콘·manifest를 캐시해 두어 다시 열 때 바로 뜨게 합니다.
+  // 판정 앱(script.google.com)과 소개 영상 요청은 서비스워커가 건드리지 않습니다.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(function(){});
+    });
+  }
 })();
 </script>
 </body>
