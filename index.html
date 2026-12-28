@@ -30,48 +30,52 @@
 html{color-scheme:light;background:#f0f7f3;-webkit-text-size-adjust:100%}
 body{margin:0;color:#122d21;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 body.app-open{overflow:hidden}
-.layout{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:flex-start;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
-.shell{width:100%;max-width:440px;background:linear-gradient(180deg,#f7fbf9 0,#fff 92px);border:1px solid #e0ece6;border-radius:28px;box-shadow:0 12px 45px #14523612;padding:18px 18px 18px}
+.layout{min-height:100vh;min-height:100dvh;height:100dvh;display:flex;justify-content:center;align-items:center;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.shell{width:100%;max-width:440px;height:100%;max-height:880px;display:flex;flex-direction:column;overflow-y:auto;background:linear-gradient(180deg,#f7fbf9 0,#fff 92px);border:1px solid #e0ece6;border-radius:24px;box-shadow:0 12px 45px #14523612;padding:12px 14px}
 
 /* ── 상단 히어로 ── */
-.hero{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.hero-icon{width:70px;height:70px;flex-shrink:0;display:block;border-radius:18px;border:1px solid #e0ece6;background:#fff;object-fit:contain}
+.hero{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-shrink:0}
+.hero-icon{width:52px;height:52px;flex-shrink:0;display:block;border-radius:14px;border:1px solid #e0ece6;background:#fff;object-fit:contain}
 .hero-text{min-width:0;flex:1}
-h1{margin:0;font-size:31px;line-height:1.1;font-weight:900;letter-spacing:-.05em;color:#145236}
-.hero-sub{margin:5px 0 0;font-size:13px;line-height:1.35;font-weight:750;color:#3d5c4a;letter-spacing:-.02em}
+h1{margin:0;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.05em;color:#145236}
+.hero-sub{margin:2px 0 0;font-size:12.5px;line-height:1.35;font-weight:750;color:#3d5c4a;letter-spacing:-.02em}
 
 /* ── 새 3행시 ── */
-.poem{margin:0 0 14px;padding:11px 14px;border-radius:16px;border:1px solid #cfe7da;border-left:4px solid #1e8a55;background:linear-gradient(180deg,#edf8f1,#f5fbf7);display:flex;flex-direction:column;gap:1px}
-.poem-line{font-size:14.5px;line-height:1.5;font-weight:400;color:#173a29;letter-spacing:-.02em}
+.poem{margin:0 0 8px;padding:7px 12px;flex-shrink:0;border-radius:16px;border:1px solid #cfe7da;border-left:4px solid #1e8a55;background:linear-gradient(180deg,#edf8f1,#f5fbf7);display:flex;flex-direction:column;gap:1px}
+.poem-line{font-size:13.5px;line-height:1.45;font-weight:400;color:#173a29;letter-spacing:-.02em}
 .poem-line b{font-weight:500;color:#0c7a43}
 
-/* ── 2×2 허브 ── */
-.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
-.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:146px;padding:13px 13px 12px;border:1px solid #d9e9e0;border-radius:20px;background:#fff;color:inherit;font:inherit;cursor:pointer;box-shadow:0 2px 0 #e6f0ea;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,border-color .15s ease,box-shadow .15s ease}
-.tile:hover{border-color:#a9d4bd}
-.tile:active{transform:scale(.975);box-shadow:0 1px 0 #e6f0ea}
+/* ── 2×2 허브: 카테고리별 색 + 입체 아이콘 버튼 ── */
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px;flex-shrink:0}
+.tile{--tile-bg:#e8f6ee;--tile-border:#bfe3cf;--tile-shadow:#b9dcc6;--tile-accent:#0c7a43;--icon-hi:#2fbf71;--icon-lo:#145236;position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:88px;padding:9px 10px 8px;border:1.5px solid var(--tile-border);border-radius:16px;background:linear-gradient(180deg,#fff 0,var(--tile-bg) 130%);color:inherit;font:inherit;cursor:pointer;box-shadow:0 3px 0 var(--tile-shadow),0 6px 14px rgba(18,45,33,.07);-webkit-tap-highlight-color:transparent;transition:transform .08s ease,box-shadow .08s ease}
+.tile:hover{filter:brightness(1.015)}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tile-shadow),0 3px 8px rgba(18,45,33,.08)}
 .tile:focus-visible{outline:3px solid #78bd99;outline-offset:2px}
-.tile-icon{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;margin-bottom:9px;background:#e3f4ea;color:#145236}
-.tile-icon svg{width:26px;height:26px;display:block}
-.tile-title{font-size:15px;line-height:1.25;font-weight:850;letter-spacing:-.04em;color:#12372a}
-.tile-sub{margin-top:3px;font-size:12px;line-height:1.35;font-weight:650;color:#54705f;letter-spacing:-.01em}
-.tile[data-app="search"] .tile-icon{background:#eaf7dc;color:#2f7a1a}
-.tile[data-app="survey"] .tile-icon{background:#e2f2f4;color:#0f6673}
-.tile[data-app="mrl"] .tile-icon{background:#f1f4e6;color:#5a6b24}
-.tile.is-beta{background:#fbfdf9;border-style:dashed;border-color:#c5d9c8;box-shadow:none}
-.tile.is-beta .tile-icon{opacity:.72}
-.tile-badge{position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:999px;background:#fff3cf;border:1px solid #efd27f;color:#755600;font-size:10.5px;line-height:1.3;font-weight:800;white-space:nowrap}
-
-.tile-target{margin-top:auto;padding-top:8px;font-size:11px;line-height:1.3;font-weight:800;color:#0c7a43;letter-spacing:-.01em}
+.tile-head{display:flex;align-items:center;gap:7px;width:100%;min-width:0}
+.tile-icon{width:36px;height:36px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;color:#fff;background:linear-gradient(145deg,var(--icon-hi),var(--icon-lo));box-shadow:0 3px 0 rgba(0,0,0,.22),0 5px 10px rgba(18,45,33,.22),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.20);transition:transform .08s ease,box-shadow .08s ease}
+.tile:active .tile-icon{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.22),0 2px 5px rgba(18,45,33,.20),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.20)}
+.tile-icon svg{width:21px;height:21px;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.tile-title{flex:1;min-width:0;font-size:clamp(12.5px,3.7vw,14.5px);line-height:1.2;font-weight:850;letter-spacing:-.045em;color:#12372a;word-break:keep-all}
+.tile-sub{margin-top:5px;font-size:11.5px;line-height:1.3;font-weight:650;color:#54705f;letter-spacing:-.01em}
+.tile[data-app="search"]{--tile-bg:#f2f9e0;--tile-border:#d7eba9;--tile-shadow:#cbe39b;--tile-accent:#4d7c0f;--icon-hi:#a3d635;--icon-lo:#4d7c0f}
+.tile[data-app="survey"]{--tile-bg:#e5f4fa;--tile-border:#b3ddef;--tile-shadow:#a5d3e8;--tile-accent:#0369a1;--icon-hi:#22b8cf;--icon-lo:#0369a1}
+.tile[data-app="mrl"]{--tile-bg:#fff3e2;--tile-border:#f5cf9e;--tile-shadow:#eec48d;--tile-accent:#c2410c;--icon-hi:#fbbf24;--icon-lo:#ea580c}
+.tile.is-beta{border-style:dashed}
+.tile.is-beta .tile-head{padding-right:52px}
+.tile.is-beta .tile-icon{opacity:.85}
+.tile-badge{position:absolute;top:7px;right:7px;padding:2px 7px;border-radius:999px;background:#fff3cf;border:1px solid #efd27f;color:#755600;font-size:10px;line-height:1.3;font-weight:800;white-space:nowrap;box-shadow:0 1px 3px rgba(117,86,0,.18)}
+.tile-target{margin-top:auto;padding-top:4px;font-size:10.5px;line-height:1.3;font-weight:800;color:var(--tile-accent);letter-spacing:-.01em}
 .tile-target::before{content:"대상 · ";font-weight:650;color:#7a9082}
 
 /* ── 비공식 고지·개발자·버전 ── */
-.notice{margin:0 0 14px;padding:9px 12px;border-radius:14px;border:1px solid #e6e2c8;background:#fdfbf0;font-size:11.5px;line-height:1.5;color:#5c5a3d}
+.notice{margin:0 0 8px;padding:7px 10px;border-radius:12px;border:1px solid #e6e2c8;background:#fdfbf0;font-size:11px;line-height:1.4;color:#5c5a3d;flex-shrink:0}
 .notice p{margin:0}
 .notice-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;font-weight:800;color:#145236}
 .notice-version{flex-shrink:0;padding:1px 7px;border-radius:999px;border:1px solid #cfe7da;background:#fff;font-size:10.5px;color:#3d5c4a}
-.notice-actions{margin-top:6px;text-align:right}
-.notice-reopen{padding:4px 10px;border-radius:999px;border:1px solid #b6dbc5;background:#fff;color:#145236;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.notice-body{display:flex;align-items:flex-end;gap:8px}
+.notice-body p{flex:1;min-width:0}
+.notice-actions{flex-shrink:0}
+.notice-reopen{padding:3px 9px;white-space:nowrap;border-radius:999px;border:1px solid #b6dbc5;background:#fff;color:#145236;font:inherit;font-size:11px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .notice-reopen:focus-visible{outline:3px solid #78bd99;outline-offset:2px}
 
 /* ── 온보딩(설명단계) ── */
@@ -86,6 +90,9 @@ h1{margin:0;font-size:31px;line-height:1.1;font-weight:900;letter-spacing:-.05em
 .onboarding-body li{padding:8px 11px;border:1px solid #e0ece6;border-radius:12px;background:#f7fbf9;font-size:13px;line-height:1.45}
 .onboarding-body li b{color:#12372a}
 .onboarding-body .ob-target{color:#0c7a43;font-weight:800}
+.onboarding-body .ob-poem{margin:0 0 10px;padding:10px 14px;border-radius:14px;border:1px solid #cfe7da;border-left:4px solid #1e8a55;background:linear-gradient(180deg,#edf8f1,#f5fbf7);display:flex;flex-direction:column;gap:2px}
+.onboarding-body .ob-poem-line{display:block;font-size:15px;line-height:1.5;font-weight:600;color:#173a29;letter-spacing:-.02em}
+.onboarding-body .ob-poem-line b{font-weight:900;color:#0c7a43}
 .onboarding-dots{display:flex;gap:6px;justify-content:center;margin:16px 0 14px}
 .onboarding-dot{width:7px;height:7px;border-radius:999px;background:#cfe7da}
 .onboarding-dot.is-on{background:#1e8a55;width:18px}
@@ -97,11 +104,12 @@ h1{margin:0;font-size:31px;line-height:1.1;font-weight:900;letter-spacing:-.05em
 .onboarding-btn[hidden]{display:none}
 
 /* ── 소개 영상 ── */
-.video-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 6px}
-.video-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em;color:#145236}
-.video-hint{font-size:11.5px;font-weight:650;color:#5b7a68}
-.video-stage{margin:0 0 12px;border-radius:16px;overflow:hidden;border:1px solid #d7e8df;background:#0e2419;position:relative;cursor:pointer}
-.video-stage video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0e2419}
+.video-wrap{flex:1;min-height:0;display:flex;flex-direction:column}
+.video-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 4px;flex-shrink:0}
+.video-head h2{margin:0;font-size:13px;font-weight:800;letter-spacing:-.02em;color:#145236}
+.video-hint{font-size:11px;font-weight:650;color:#5b7a68}
+.video-stage{flex:1;min-height:92px;margin:0 0 8px;border-radius:14px;overflow:hidden;border:1px solid #d7e8df;background:#0e2419;position:relative;cursor:pointer}
+.video-stage video{display:block;width:100%;height:100%;object-fit:cover;background:#0e2419}
 .video-open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .video-open:focus-visible{outline:3px solid #78bd99;outline-offset:-3px}
 .video-badge{position:absolute;top:8px;right:8px;padding:4px 9px;border-radius:999px;background:rgba(14,36,25,.76);color:#fff;font-size:11px;font-weight:700;pointer-events:none;backdrop-filter:blur(4px)}
@@ -112,21 +120,21 @@ h1{margin:0;font-size:31px;line-height:1.1;font-weight:900;letter-spacing:-.05em
 .video-stage.is-open .video-close{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1;cursor:pointer}
 
 /* ── 공유·설치 ── */
-.button{min-height:52px;width:100%;display:flex;justify-content:center;align-items:center;gap:8px;padding:13px;border:0;border-radius:15px;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}
+.button{min-height:44px;flex-shrink:0;width:100%;display:flex;justify-content:center;align-items:center;gap:8px;padding:10px;border:0;border-radius:15px;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}
 .button:focus-visible{outline:3px solid #78bd99;outline-offset:3px}
 .button[hidden]{display:none}
-.share{background:#fee500;border:1px solid #e8d000;color:#191919;font-size:15.5px}
+.share{background:#fee500;border:1px solid #e8d000;color:#191919;font-size:15px}
 .share-icon{width:19px;height:19px;flex-shrink:0;fill:currentColor}
 .share-status{margin:8px 0 0;font-size:12px;line-height:1.4;color:#486656;text-align:center}
 .share-status:empty{display:none}
-.secondary{margin-top:10px;background:#edf8f1;border:1px solid #b6dbc5;color:#145236}
-.guide{margin-top:12px;padding-top:10px;border-top:1px solid #e6f0ea;font-size:12.5px;line-height:1.5;color:#486656;text-align:left}
-.guide summary{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;color:#145236;cursor:pointer;list-style:none}
+.secondary{margin-top:8px;background:#edf8f1;border:1px solid #b6dbc5;color:#145236}
+.guide{margin-top:8px;padding-top:7px;flex-shrink:0;border-top:1px solid #e6f0ea;font-size:12.5px;line-height:1.5;color:#486656;text-align:left}
+.guide summary{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:#145236;cursor:pointer;list-style:none}
 .guide summary::-webkit-details-marker{display:none}
 .guide summary::after{content:"＋";font-weight:700;color:#3d6b56}
 .guide[open] summary::after{content:"－"}
 .guide p{margin:6px 0 0}
-.footnote{margin:10px 0 0;text-align:center;font-size:11px;color:#7a9082}
+.footnote{margin:6px 0 0;text-align:center;font-size:10.5px;color:#7a9082;flex-shrink:0}
 .installed .guide,.installed #install{display:none}
 
 /* ── 앱 스테이지 (iframe 전체화면 + 돌아가기 바) ── */
@@ -152,15 +160,19 @@ h1{margin:0;font-size:31px;line-height:1.1;font-weight:900;letter-spacing:-.05em
 .toast.is-show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:360px){
-  .layout{padding:10px}
-  .shell{padding:16px 14px}
-  .hero-icon{width:62px;height:62px;border-radius:16px}
-  h1{font-size:27px}
-  .hero-sub{font-size:12px}
-  .poem{padding:10px 12px}
-  .poem-line{font-size:13.5px}
-  .tile{min-height:128px;padding:12px}
-  .tile-title{font-size:14px}
+  .layout{padding:6px}
+  .shell{padding:10px 11px;border-radius:20px}
+  .hero-icon{width:46px;height:46px;border-radius:12px}
+  h1{font-size:23px}
+  .hero-sub{font-size:11.5px}
+  .poem{padding:6px 10px}
+  .poem-line{font-size:12.5px}
+  .tile{min-height:84px;padding:8px 9px 7px;border-radius:14px}
+  .tile-icon{width:32px;height:32px;border-radius:10px}
+  .tile-icon svg{width:19px;height:19px}
+  .tile-title{font-size:12.5px}
+  .tile-sub{font-size:11px}
+  .tile.is-beta .tile-head{padding-right:50px}
 }
 </style>
 </head>
@@ -184,44 +196,42 @@ h1{margin:0;font-size:31px;line-height:1.1;font-weight:900;letter-spacing:-.05em
 
 <section class="notice" aria-label="개발자 및 이용 안내">
   <p class="notice-meta"><span>개발자 방한열(국립농산물품질관리원 경남지원)</span><span class="notice-version">v1.0.0</span></p>
-  <p>본 앱은 공식 기관의 앱이 아니며, 개인이 제작한 참고용 도구입니다. 실제 조치는 관련 법령과 기관의 지침에 따르세요.</p>
-  <p class="notice-actions"><button id="onboardingReopen" class="notice-reopen" type="button">사용법 다시 보기</button></p>
+  <div class="notice-body">
+    <p>본 앱은 공식 기관의 앱이 아니며, 개인이 제작한 참고용 도구입니다. 실제 조치는 관련 법령과 기관의 지침에 따르세요.</p>
+    <p class="notice-actions"><button id="onboardingReopen" class="notice-reopen" type="button">사용법 다시 보기</button></p>
+  </div>
 </section>
 
 <nav class="hub" aria-label="농가넌 메뉴">
   <button class="tile" type="button" data-app="judge">
-    <span class="tile-icon" aria-hidden="true">
+    <span class="tile-head"><span class="tile-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6.5A1.5 1.5 0 0 0 5 7.5v11A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 17.5 6H16"/><path d="m8.8 13.3 2.2 2.2 4.2-4.4"/></svg>
-    </span>
-    <span class="tile-title">잔류농약 결과판정</span>
+    </span><span class="tile-title">잔류농약 결과판정</span></span>
     <span class="tile-sub">검사 결과 바로 판정</span>
     <span class="tile-target">안전성분석 담당자용</span>
   </button>
 
   <button class="tile" type="button" data-app="search">
-    <span class="tile-icon" aria-hidden="true">
+    <span class="tile-head"><span class="tile-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m20 20-4.4-4.4"/><path d="M8.3 9.5h5M8.3 12.2h3.2"/></svg>
-    </span>
-    <span class="tile-title">농약 검색</span>
+    </span><span class="tile-title">농약 검색</span></span>
     <span class="tile-sub">와우! 농약 검색 1초컷</span>
     <span class="tile-target">안전성조사·분석 담당자용</span>
   </button>
 
   <button class="tile" type="button" data-app="survey">
-    <span class="tile-icon" aria-hidden="true">
+    <span class="tile-head"><span class="tile-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6"/><path d="M5 12v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6"/></svg>
-    </span>
-    <span class="tile-title">지역 농산물 DB</span>
-    <span class="tile-sub">농가넌 for 조사</span>
+    </span><span class="tile-title">지역 농산물 DB</span></span>
+    <span class="tile-sub">지역·시기별 농산물 정보</span>
     <span class="tile-target">안전성조사 담당자용</span>
   </button>
 
   <button class="tile is-beta" type="button" data-app="mrl">
     <span class="tile-badge">베타 · 준비 중</span>
-    <span class="tile-icon" aria-hidden="true">
+    <span class="tile-head"><span class="tile-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M7.5 20h9"/><path d="M5 7h14"/><path d="M5 7l-2.2 5.4a3.1 3.1 0 0 0 4.4 0L5 7z"/><path d="M19 7l-2.2 5.4a3.1 3.1 0 0 0 4.4 0L19 7z"/></svg>
-    </span>
-    <span class="tile-title">잔류농약 MRL 비교</span>
+    </span><span class="tile-title">잔류농약 MRL 비교</span></span>
     <span class="tile-sub">국가별 기준 비교</span>
     <span class="tile-target">안전성분석 담당자용</span>
   </button>
@@ -528,7 +538,7 @@ h1{margin:0;font-size:31px;line-height:1.1;font-weight:900;letter-spacing:-.05em
   var ONBOARDING_STEPS = [
     {
       title: '농가넌에 오신 것을 환영합니다',
-      body: '<p><b>농</b>산물 안전성조사와 분석까지, <b>가</b>장 간편한 가이드. <b>넌</b> 검색만 해! 답은 여기 있어!</p>'
+      body: '<p class="ob-poem"><span class="ob-poem-line"><b>농</b>산물 안전성조사와 분석까지</span><span class="ob-poem-line"><b>가</b>장 간편한 가이드</span><span class="ob-poem-line"><b>넌</b> 검색만 해! 답은 여기 있어!</span></p>'
         + '<p>농가넌은 안전성조사·분석·검색·비교를 한곳에서 찾는 통합 허브입니다. 아래 메뉴를 누르면 각 앱이 바로 열리고, 상단의 ‘농가넌’ 버튼으로 언제든 돌아올 수 있어요.</p>'
     },
     {
@@ -536,7 +546,7 @@ h1{margin:0;font-size:31px;line-height:1.1;font-weight:900;letter-spacing:-.05em
       body: '<ul>'
         + '<li><b>잔류농약 결과판정</b> — 검사 결과 바로 판정<br><span class="ob-target">안전성분석 담당자용</span></li>'
         + '<li><b>농약 검색</b> — 와우! 농약 검색 1초컷<br><span class="ob-target">안전성조사·분석 담당자용</span></li>'
-        + '<li><b>지역 농산물 DB</b> — 농가넌 for 조사<br><span class="ob-target">안전성조사 담당자용</span></li>'
+        + '<li><b>지역 농산물 DB</b> — 지역·시기별 농산물 정보<br><span class="ob-target">안전성조사 담당자용</span></li>'
         + '<li><b>잔류농약 MRL 비교</b> — 국가별 기준 비교 (베타 · 준비 중)<br><span class="ob-target">안전성분석 담당자용</span></li>'
         + '</ul>'
     },
