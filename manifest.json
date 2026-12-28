@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "농가넌 - AI 안심출하가이드",
+  "name": "농가넌",
   "short_name": "농가넌",
-  "description": "안전성분석 담당자의 든든한 AI 친구",
+  "description": "안전성조사·분석·검색·비교 통합 허브",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#f0f7f3",
   "theme_color": "#145236",
   "prefer_related_applications": false,
   "icons": [

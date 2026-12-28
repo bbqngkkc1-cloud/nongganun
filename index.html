@@ -8,115 +8,291 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="농가넌">
 <title>농가넌</title>
-<meta name="description" content="넌 분석에 집중해! 복잡한 계산은 내가 할게! AI 기반 농산물 안전성분석 길라잡이">
+<meta name="description" content="농산물 안전성조사와 분석까지 · 가장 간편한 가이드 · 넌 검색만 해! 답은 여기있어! — 안전성조사·분석·검색·비교 통합 허브">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="농가넌">
-<meta property="og:title" content="농가넌 | AI 안심출하가이드">
-<meta property="og:description" content="넌 분석에 집중해! 복잡한 계산은 내가 할게! AI 기반 농산물 안전성분석 길라잡이">
+<meta property="og:title" content="농가넌 | 안전성조사·분석·검색·비교 통합 허브">
+<meta property="og:description" content="농산물 안전성조사와 분석까지 · 가장 간편한 가이드 · 넌 검색만 해! 답은 여기있어!">
 <meta property="og:url" content="https://bbqngkkc1-cloud.github.io/nongganun/">
 <meta property="og:image" content="https://bbqngkkc1-cloud.github.io/nongganun/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="농가넌 | AI 안심출하가이드">
-<meta name="twitter:description" content="넌 분석에 집중해! 복잡한 계산은 내가 할게! AI 기반 농산물 안전성분석 길라잡이">
+<meta name="twitter:title" content="농가넌 | 안전성조사·분석·검색·비교 통합 허브">
+<meta name="twitter:description" content="농산물 안전성조사와 분석까지 · 가장 간편한 가이드 · 넌 검색만 해! 답은 여기있어!">
 <meta name="twitter:image" content="https://bbqngkkc1-cloud.github.io/nongganun/og-image.png">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png" sizes="180x180">
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" integrity="sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj" crossorigin="anonymous"></script>
 <style>
-*{box-sizing:border-box}html{color-scheme:light;background:#f0f7f3}body{margin:0;color:#122d21;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif;font-size:16px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}.layout{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}.card{width:100%;max-width:440px;padding:24px 22px 22px;text-align:center;background:#fff;border:1px solid #e0ece6;border-radius:28px;box-shadow:0 12px 45px #14523612}.hero{display:flex;align-items:center;gap:16px;text-align:left;margin-bottom:20px}.icon{width:116px;height:116px;flex-shrink:0;display:block;border-radius:26px;border:1px solid #e0ece6}.hero-text{min-width:0;flex:1}.brand-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}h1{margin:0;font-size:30px;letter-spacing:-.05em;font-weight:900;color:#145236;line-height:1.15}.sub{font-size:14px;font-weight:750;margin:0;color:#3d5c4a;line-height:1.3}.slogan{font-size:14px;line-height:1.45;font-weight:750;margin:8px 0 4px;color:#122d21}.friend{font-size:12px;color:#546e5e;margin:0;line-height:1.4}.button{min-height:54px;width:100%;display:flex;justify-content:center;align-items:center;padding:14px;border:0;border-radius:14px;text-decoration:none;font:inherit;font-weight:750;cursor:pointer;background:#145236;color:#fff}.button:focus-visible{outline:3px solid #78bd99;outline-offset:3px}.share{margin-top:10px;gap:8px;background:#fee500;border:1px solid #e8d000;color:#191919}.share-icon{width:20px;height:20px;flex-shrink:0;fill:currentColor}.share-status{margin:8px 0 0;font-size:12px;line-height:1.4;color:#486656}.share-status:empty{display:none}.secondary{margin-top:10px;background:#edf8f1;border:1px solid #b6dbc5;color:#145236}.video-btn{background:#edf8f1;border:1px solid #b6dbc5;color:#145236;margin-bottom:10px}.video-stage{margin:0 0 10px;border-radius:14px;overflow:hidden;border:1px solid #d7e8df;background:#0e2419;position:relative;cursor:pointer}.video-stage video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0e2419}.video-badge{position:absolute;top:8px;right:8px;padding:4px 9px;border-radius:999px;background:rgba(14,36,25,.76);color:#fff;font-size:11px;font-weight:700;pointer-events:none;backdrop-filter:blur(4px)}.video-close{display:none}.video-stage.is-open{position:fixed;inset:0;z-index:1000;margin:0;border:0;border-radius:0;background:rgba(8,20,14,.92);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));cursor:default}.video-stage.is-open video{width:100%;max-width:720px;max-height:78dvh;border-radius:14px;object-fit:contain;background:#000}.video-stage.is-open .video-badge{display:none}.video-stage.is-open .video-close{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1;cursor:pointer}.app-stage{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#062117;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}.app-stage[hidden]{display:none}.app-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#062117;color:#d4f3e6;font-size:15px;font-weight:700;z-index:1}.app-loading[hidden]{display:none}.app-spinner{width:34px;height:34px;border:3px solid rgba(212,243,230,.25);border-top-color:#52c98d;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.app-frame{flex:1;width:100%;height:100%;border:0;display:block;background:#f0f7f3}.button[hidden]{display:none}.guide{text-align:left;font-size:13px;margin-top:20px;padding:16px;border-top:1px solid #e0ece6;color:#486656}.guide strong{display:block;color:#145236;font-size:14px;margin-bottom:7px}.guide p{margin:6px 0}.note{margin:16px 0 0;color:#60776b;font-size:12px}.installed .guide{display:none}.installed #install{display:none}@media(max-width:360px){.layout{padding:14px}.card{padding:20px 16px 18px}.hero{gap:12px}.icon{width:96px;height:96px;border-radius:22px}h1{font-size:26px}.sub{font-size:13px}.slogan{font-size:13px}}
+*{box-sizing:border-box}
+html{color-scheme:light;background:#f0f7f3;-webkit-text-size-adjust:100%}
+body{margin:0;color:#122d21;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+body.app-open{overflow:hidden}
+.layout{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;align-items:flex-start;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.shell{width:100%;max-width:440px;background:linear-gradient(180deg,#f7fbf9 0,#fff 92px);border:1px solid #e0ece6;border-radius:28px;box-shadow:0 12px 45px #14523612;padding:18px 18px 18px}
+
+/* ── 상단 히어로 ── */
+.hero{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hero-icon{width:70px;height:70px;flex-shrink:0;display:block;border-radius:18px;border:1px solid #e0ece6;background:#fff;object-fit:contain}
+.hero-text{min-width:0;flex:1}
+h1{margin:0;font-size:31px;line-height:1.1;font-weight:900;letter-spacing:-.05em;color:#145236}
+.hero-sub{margin:5px 0 0;font-size:13px;line-height:1.35;font-weight:750;color:#3d5c4a;letter-spacing:-.02em}
+
+/* ── 새 3행시 ── */
+.poem{margin:0 0 14px;padding:11px 14px;border-radius:16px;border:1px solid #cfe7da;border-left:4px solid #1e8a55;background:linear-gradient(180deg,#edf8f1,#f5fbf7);display:flex;flex-direction:column;gap:1px}
+.poem-line{font-size:14.5px;line-height:1.5;font-weight:400;color:#173a29;letter-spacing:-.02em}
+.poem-line b{font-weight:500;color:#0c7a43}
+
+/* ── 2×2 허브 ── */
+.hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:134px;padding:13px 13px 12px;border:1px solid #d9e9e0;border-radius:20px;background:#fff;color:inherit;font:inherit;cursor:pointer;box-shadow:0 2px 0 #e6f0ea;-webkit-tap-highlight-color:transparent;transition:transform .08s ease,border-color .15s ease,box-shadow .15s ease}
+.tile:hover{border-color:#a9d4bd}
+.tile:active{transform:scale(.975);box-shadow:0 1px 0 #e6f0ea}
+.tile:focus-visible{outline:3px solid #78bd99;outline-offset:2px}
+.tile-icon{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;margin-bottom:9px;background:#e3f4ea;color:#145236}
+.tile-icon svg{width:26px;height:26px;display:block}
+.tile-title{font-size:15px;line-height:1.25;font-weight:850;letter-spacing:-.04em;color:#12372a}
+.tile-sub{margin-top:3px;font-size:12px;line-height:1.35;font-weight:650;color:#54705f;letter-spacing:-.01em}
+.tile[data-app="search"] .tile-icon{background:#eaf7dc;color:#2f7a1a}
+.tile[data-app="survey"] .tile-icon{background:#e2f2f4;color:#0f6673}
+.tile[data-app="mrl"] .tile-icon{background:#f1f4e6;color:#5a6b24}
+.tile.is-beta{background:#fbfdf9;border-style:dashed;border-color:#c5d9c8;box-shadow:none}
+.tile.is-beta .tile-icon{opacity:.72}
+.tile-badge{position:absolute;top:10px;right:10px;padding:3px 8px;border-radius:999px;background:#fff3cf;border:1px solid #efd27f;color:#755600;font-size:10.5px;line-height:1.3;font-weight:800;white-space:nowrap}
+
+/* ── 소개 영상 ── */
+.video-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 6px}
+.video-head h2{margin:0;font-size:14px;font-weight:800;letter-spacing:-.02em;color:#145236}
+.video-hint{font-size:11.5px;font-weight:650;color:#5b7a68}
+.video-stage{margin:0 0 12px;border-radius:16px;overflow:hidden;border:1px solid #d7e8df;background:#0e2419;position:relative;cursor:pointer}
+.video-stage video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0e2419}
+.video-open{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.video-open:focus-visible{outline:3px solid #78bd99;outline-offset:-3px}
+.video-badge{position:absolute;top:8px;right:8px;padding:4px 9px;border-radius:999px;background:rgba(14,36,25,.76);color:#fff;font-size:11px;font-weight:700;pointer-events:none;backdrop-filter:blur(4px)}
+.video-close{display:none}
+.video-stage.is-open{position:fixed;inset:0;z-index:1000;margin:0;border:0;border-radius:0;background:rgba(8,20,14,.92);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));cursor:default}
+.video-stage.is-open video{width:100%;max-width:720px;max-height:78dvh;border-radius:14px;object-fit:contain;background:#000}
+.video-stage.is-open .video-open,.video-stage.is-open .video-badge{display:none}
+.video-stage.is-open .video-close{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.14);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+
+/* ── 공유·설치 ── */
+.button{min-height:52px;width:100%;display:flex;justify-content:center;align-items:center;gap:8px;padding:13px;border:0;border-radius:15px;text-decoration:none;font:inherit;font-weight:800;cursor:pointer}
+.button:focus-visible{outline:3px solid #78bd99;outline-offset:3px}
+.button[hidden]{display:none}
+.share{background:#fee500;border:1px solid #e8d000;color:#191919;font-size:15.5px}
+.share-icon{width:19px;height:19px;flex-shrink:0;fill:currentColor}
+.share-status{margin:8px 0 0;font-size:12px;line-height:1.4;color:#486656;text-align:center}
+.share-status:empty{display:none}
+.secondary{margin-top:10px;background:#edf8f1;border:1px solid #b6dbc5;color:#145236}
+.guide{margin-top:12px;padding-top:10px;border-top:1px solid #e6f0ea;font-size:12.5px;line-height:1.5;color:#486656;text-align:left}
+.guide summary{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;color:#145236;cursor:pointer;list-style:none}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"＋";font-weight:700;color:#3d6b56}
+.guide[open] summary::after{content:"－"}
+.guide p{margin:6px 0 0}
+.footnote{margin:10px 0 0;text-align:center;font-size:11px;color:#7a9082}
+.installed .guide,.installed #install{display:none}
+
+/* ── 앱 스테이지 (iframe 전체화면 + 돌아가기 바) ── */
+.app-stage{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#062117}
+.app-stage[hidden]{display:none}
+.app-bar{flex-shrink:0;display:flex;align-items:center;gap:8px;min-height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;background:#145236;color:#fff;box-shadow:0 2px 10px rgba(4,24,15,.28);position:relative;z-index:2}
+.app-back{flex-shrink:0;display:inline-flex;align-items:center;gap:2px;height:38px;padding:0 13px 0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.13);color:#fff;font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.app-back svg{width:18px;height:18px;display:block}
+.app-back:active{background:rgba(255,255,255,.26)}
+.app-back:focus-visible{outline:3px solid #78bd99;outline-offset:2px}
+.app-title{flex:1;min-width:0;margin:0;text-align:center;font-size:15px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-bar-spacer{flex-shrink:0;width:88px;height:1px;visibility:hidden}
+.app-body{position:relative;flex:1;min-height:0;display:flex;background:#f0f7f3;padding-bottom:env(safe-area-inset-bottom)}
+.app-frame{flex:1;width:100%;height:100%;border:0;display:block;background:#f0f7f3}
+.app-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#062117;color:#d4f3e6;font-size:15px;font-weight:700;z-index:1}
+.app-loading[hidden]{display:none}
+.app-spinner{width:34px;height:34px;border:3px solid rgba(212,243,230,.25);border-top-color:#52c98d;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── 토스트 ── */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:3000;max-width:calc(100vw - 32px);padding:13px 20px;border-radius:16px;background:#0c2a1c;color:#fff;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.4;text-align:center;box-shadow:0 10px 30px rgba(6,33,23,.35);opacity:0;pointer-events:none;transform:translate(-50%,10px);transition:opacity .18s ease,transform .18s ease}
+.toast[hidden]{display:none}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:360px){
+  .layout{padding:10px}
+  .shell{padding:16px 14px}
+  .hero-icon{width:62px;height:62px;border-radius:16px}
+  h1{font-size:27px}
+  .hero-sub{font-size:12px}
+  .poem{padding:10px 12px}
+  .poem-line{font-size:13.5px}
+  .tile{min-height:128px;padding:12px}
+  .tile-title{font-size:14px}
+}
 </style>
 </head>
 <body>
 <main class="layout">
-<section class="card" aria-label="농가넌">
-<div class="hero">
-  <img class="icon" src="./icon-192.png" width="116" height="116" alt="농가넌">
+<section class="shell" aria-label="농가넌">
+
+<header class="hero">
+  <img class="hero-icon" src="./icon-192.png" width="70" height="70" alt="농가넌">
   <div class="hero-text">
-    <div class="brand-row">
-      <h1>농가넌</h1>
-      <p class="sub">AI 안심출하가이드</p>
-    </div>
-    <p class="slogan">넌 분석에 집중해!<br>복잡한 계산은 내가 할게!</p>
-    <p class="friend">AI 기반 농산물 안전성분석 길라잡이</p>
+    <h1>농가넌</h1>
+    <p class="hero-sub">안전성조사·분석·검색·비교 통합 허브</p>
   </div>
-</div>
-<button id="videoToggle" class="button video-btn" type="button" aria-haspopup="dialog" aria-expanded="false">농가넌 소개 영상</button>
-<div id="videoStage" class="video-stage" role="region" aria-label="농가넌 소개 영상 미리보기">
-  <button id="videoClose" class="video-close" type="button" aria-label="영상 닫기">✕</button>
-  <video id="promoVideo" src="./nongganun-promo-lab-sub-2.mp4" autoplay muted loop playsinline preload="auto"></video>
-  <span class="video-badge">🔇 클릭하면 소리가 켜져요</span>
-</div>
-<a id="launch" class="button" href="https://script.google.com/macros/s/AKfycbzgWWPFVLXfV_8RbH6HmesARIxlAmH84hqISwabIfRPL7oZW0bUV5oxqjwt3l4yeSRoKQ/exec">농가넌 실행하기</a>
+</header>
+
+<p class="poem" aria-label="농가넌 삼행시">
+  <span class="poem-line"><b>농</b>산물 안전성조사와 분석까지</span>
+  <span class="poem-line"><b>가</b>장 간편한 가이드</span>
+  <span class="poem-line"><b>넌</b> 검색만 해! 답은 여기있어!</span>
+</p>
+
+<nav class="hub" aria-label="농가넌 메뉴">
+  <button class="tile" type="button" data-app="judge">
+    <span class="tile-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6.5A1.5 1.5 0 0 0 5 7.5v11A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 17.5 6H16"/><path d="m8.8 13.3 2.2 2.2 4.2-4.4"/></svg>
+    </span>
+    <span class="tile-title">잔류농약 결과판정</span>
+    <span class="tile-sub">검사 결과 바로 판정</span>
+  </button>
+
+  <button class="tile" type="button" data-app="search">
+    <span class="tile-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.2"/><path d="m20 20-4.4-4.4"/><path d="M8.3 9.5h5M8.3 12.2h3.2"/></svg>
+    </span>
+    <span class="tile-title">농약 검색</span>
+    <span class="tile-sub">와우! 농약 검색 1초컷</span>
+  </button>
+
+  <button class="tile" type="button" data-app="survey">
+    <span class="tile-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8V6"/><path d="M5 12v6c0 1.55 3.13 2.8 7 2.8s7-1.25 7-2.8v-6"/></svg>
+    </span>
+    <span class="tile-title">지역 농산물 DB</span>
+    <span class="tile-sub">농가넌 for 조사</span>
+  </button>
+
+  <button class="tile is-beta" type="button" data-app="mrl">
+    <span class="tile-badge">베타 · 준비 중</span>
+    <span class="tile-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M7.5 20h9"/><path d="M5 7h14"/><path d="M5 7l-2.2 5.4a3.1 3.1 0 0 0 4.4 0L5 7z"/><path d="M19 7l-2.2 5.4a3.1 3.1 0 0 0 4.4 0L19 7z"/></svg>
+    </span>
+    <span class="tile-title">잔류농약 MRL 비교</span>
+    <span class="tile-sub">국가별 기준 비교</span>
+  </button>
+</nav>
+
+<!-- 소개 영상: 최종 영상 nongganun-promo-hub-v3.mp4 -->
+<section class="video-wrap" aria-label="농가넌 소개 영상">
+  <div class="video-head">
+    <h2>농가넌 소개 영상</h2>
+    <span class="video-hint">탭하면 소리를 켜고 크게 봐요</span>
+  </div>
+  <div id="videoStage" class="video-stage" role="region" aria-label="농가넌 소개 영상 미리보기">
+    <button id="videoOpen" class="video-open" type="button" aria-label="농가넌 소개 영상 소리 켜고 크게 보기"></button>
+    <button id="videoClose" class="video-close" type="button" aria-label="영상 닫기">✕</button>
+    <video id="promoVideo" src="./nongganun-promo-hub-v3.mp4" autoplay muted loop playsinline preload="auto"></video>
+    <span class="video-badge">🔇 탭하면 소리가 켜져요</span>
+  </div>
+</section>
+
 <button id="kakaoShare" class="button share" type="button" aria-label="농가넌을 카카오톡으로 공유하기">
   <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.7c-5.35 0-9.7 3.37-9.7 7.52 0 2.6 1.72 4.88 4.32 6.4l-.95 3.3c-.1.36.3.66.62.45l3.94-2.55c.57.08 1.16.12 1.77.12 5.35 0 9.7-3.37 9.7-7.52S17.35 2.7 12 2.7z"/></svg>
   <span>카카오톡으로 공유</span>
 </button>
 <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
-<div id="appStage" class="app-stage" hidden>
-  <div id="appLoading" class="app-loading">
-    <div class="app-spinner" aria-hidden="true"></div>
-    <span>농가넌 실행 중…</span>
-  </div>
-  <iframe id="appFrame" class="app-frame" title="농가넌 웹 앱" allow="clipboard-read; clipboard-write; web-share"></iframe>
-</div>
-<button id="install" class="button secondary" type="button" hidden>홈 화면에 설치</button>
-<div class="guide" id="guide">
-<strong>홈 화면에 아이콘 추가</strong>
-<p>Android · Chrome: 메뉴(⋮) → 홈 화면에 추가 / 앱 설치</p><p>iPhone · Safari: 공유 → 홈 화면에 추가</p>
-<p>설치할 때는 이 페이지에서 진행해 주세요.</p>
-</div>
-<p class="note">농가넌 웹 앱으로 연결합니다.</p>
+
+<button id="install" class="button secondary" type="button" hidden>홈 화면에 추가</button>
+<details class="guide" id="guide">
+  <summary>홈 화면에 아이콘 추가하는 방법</summary>
+  <p>Android · Chrome: 메뉴(⋮) → 홈 화면에 추가 / 앱 설치</p>
+  <p>iPhone · Safari: 공유 → 홈 화면에 추가</p>
+  <p>설치할 때는 이 페이지에서 진행해 주세요.</p>
+</details>
+<p class="footnote">농가넌 · 안전성조사·분석·검색·비교 통합 허브</p>
+
 </section>
 </main>
+
+<!-- 전체화면 앱 스테이지: 상단에 고정된 '← 농가넌' 돌아가기 바 + iframe -->
+<div id="appStage" class="app-stage" hidden>
+  <header class="app-bar">
+    <button id="appBack" class="app-back" type="button" aria-label="농가넌 허브로 돌아가기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <span>농가넌</span>
+    </button>
+    <p id="appTitle" class="app-title">농가넌</p>
+    <span class="app-bar-spacer" aria-hidden="true"></span>
+  </header>
+  <div class="app-body">
+    <div id="appLoading" class="app-loading">
+      <div class="app-spinner" aria-hidden="true"></div>
+      <span id="appLoadingText">농가넌 실행 중…</span>
+    </div>
+    <iframe id="appFrame" class="app-frame" title="농가넌 웹 앱" allow="clipboard-read; clipboard-write; web-share"></iframe>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
 <script>
 (function(){
   'use strict';
+
+  /* ── 허브 메뉴 데이터 ──────────────────────────────────────────────
+     · 나중에 MRL 비교를 열 때: mrl.url 에 주소만 꽂고, 타일의
+       badge(베타 · 준비 중)와 is-beta 클래스만 지우면 바로 열립니다.
+     · url 이 비어 있으면 누를 때 notice 문구를 토스트로 보여 줍니다. */
+  var APPS = {
+    judge:  { title: '잔류농약 결과판정', url: 'https://script.google.com/macros/s/AKfycbzgWWPFVLXfV_8RbH6HmesARIxlAmH84hqISwabIfRPL7oZW0bUV5oxqjwt3l4yeSRoKQ/exec' },
+    search: { title: '농약 검색',         url: 'https://script.google.com/macros/s/AKfycbyQqZ_cMK3XllUvUMU7JWWpZBD_w79b9z1eUzD_QwGVY9UCShG8Vb8yj0GXghtSyetu/exec' },
+    survey: { title: '지역 농산물 DB',    url: 'https://script.google.com/macros/s/AKfycbyM05JrpS6kUQyvDffT0xqesPf5UXWz9s4g4vdUnM_8nF59IQ15dRQAp-0xqsJnmtW5/exec' },
+    mrl:    { title: '잔류농약 MRL 비교', url: '', notice: '정확률 개선 후 연동 예정이에요!' }
+  };
+
+  /* ── PWA 홈 화면 설치 ── */
   var promptEvent = null;
   var install = document.getElementById('install');
   var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   if (standalone) document.body.classList.add('installed');
-  // Install only the launcher; opening the calculation app is a normal HTTPS navigation.
-  window.addEventListener('beforeinstallprompt',function(event){
+  window.addEventListener('beforeinstallprompt', function(event){
     event.preventDefault();
-    promptEvent=event;
-    if(!standalone) install.hidden=false;
+    promptEvent = event;
+    if (!standalone) install.hidden = false;
   });
-  install.addEventListener('click',async function(){
-    if(!promptEvent) return;
-    var event=promptEvent;promptEvent=null;install.hidden=true;
-    try { await event.prompt(); await event.userChoice; } catch (_) { /* browser menu is still available */ }
+  install.addEventListener('click', async function(){
+    if (!promptEvent) return;
+    var event = promptEvent; promptEvent = null; install.hidden = true;
+    try { await event.prompt(); await event.userChoice; } catch (_) { /* 브라우저 메뉴로도 설치 가능 */ }
   });
-  window.addEventListener('appinstalled',function(){install.hidden=true;promptEvent=null;});
+  window.addEventListener('appinstalled', function(){ install.hidden = true; promptEvent = null; });
 
-  var videoToggle = document.getElementById('videoToggle');
+  /* ── 소개 영상: 무음 자동재생 루프 + 탭 시 전체화면·소리 켜기 ── */
   var videoStage = document.getElementById('videoStage');
+  var videoOpen = document.getElementById('videoOpen');
   var videoClose = document.getElementById('videoClose');
   var promoVideo = document.getElementById('promoVideo');
 
+  function playQuietly(){
+    var p = promoVideo.play();
+    if (p && typeof p.catch === 'function') p.catch(function(){});
+  }
   function openVideoWithSound(){
     videoStage.classList.add('is-open');
-    videoToggle.setAttribute('aria-expanded', 'true');
     promoVideo.muted = false;
     promoVideo.volume = 1;
     promoVideo.controls = true;
-    promoVideo.currentTime = 0;
-    var p = promoVideo.play();
-    if (p && typeof p.catch === 'function') p.catch(function(){});
+    try { promoVideo.currentTime = 0; } catch (_) {}
+    playQuietly();
   }
-
   function closeVideoToMutedLoop(){
     videoStage.classList.remove('is-open');
-    videoToggle.setAttribute('aria-expanded', 'false');
     promoVideo.controls = false;
     promoVideo.muted = true;
-    var p = promoVideo.play();
-    if (p && typeof p.catch === 'function') p.catch(function(){});
+    playQuietly();
   }
-
-  videoToggle.addEventListener('click', openVideoWithSound);
+  videoOpen.addEventListener('click', function(e){ e.stopPropagation(); openVideoWithSound(); });
   videoStage.addEventListener('click', function(e){
     if (!videoStage.classList.contains('is-open')) {
       openVideoWithSound();
@@ -129,35 +305,84 @@
     closeVideoToMutedLoop();
   });
   window.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && videoStage.classList.contains('is-open')) {
-      closeVideoToMutedLoop();
-    }
+    if (e.key === 'Escape' && videoStage.classList.contains('is-open')) closeVideoToMutedLoop();
   });
 
-  var launchBtn = document.getElementById('launch');
-  var appStage = document.getElementById('appStage');
-  var appLoading = document.getElementById('appLoading');
-  var appFrame = document.getElementById('appFrame');
-  var appUrl = launchBtn.getAttribute('href');
+  /* ── 토스트 ── */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(text){
+    toast.textContent = text;
+    toast.hidden = false;
+    requestAnimationFrame(function(){ toast.classList.add('is-show'); });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 3200);
+  }
+  function hideToast(){
+    clearTimeout(toastTimer);
+    toast.classList.remove('is-show');
+    toast.hidden = true;
+  }
 
-  launchBtn.addEventListener('click', function(e){
-    e.preventDefault();
+  /* ── 허브 → 앱 스테이지(iframe 전체화면) + 돌아가기 ── */
+  var appStage = document.getElementById('appStage');
+  var appFrame = document.getElementById('appFrame');
+  var appLoading = document.getElementById('appLoading');
+  var appLoadingText = document.getElementById('appLoadingText');
+  var appTitle = document.getElementById('appTitle');
+  var appBack = document.getElementById('appBack');
+  var currentApp = null;
+  var lastTile = null;
+
+  function openApp(key){
+    var app = APPS[key];
+    if (!app) return;
+    if (!app.url) { showToast(app.notice || '준비 중이에요!'); return; }
+    if (currentApp === key && !appStage.hidden) return;
+
     if (videoStage.classList.contains('is-open')) closeVideoToMutedLoop();
-    promoVideo.pause();
+    try { promoVideo.pause(); } catch (_) {}
+    hideToast();
+
+    currentApp = key;
+    appTitle.textContent = app.title;
+    appFrame.title = app.title + ' · 농가넌';
+    appLoadingText.textContent = app.title + ' 여는 중…';
     appLoading.hidden = false;
     appStage.hidden = false;
-    if (!appFrame.src) appFrame.src = appUrl;
-    else appLoading.hidden = true;
-  });
-  appFrame.addEventListener('load', function(){
-    if (appFrame.src) appLoading.hidden = true;
+    document.body.classList.add('app-open');
+    appFrame.src = app.url;
+  }
+
+  function closeApp(){
+    if (appStage.hidden) return;
+    appStage.hidden = true;
+    document.body.classList.remove('app-open');
+    appLoading.hidden = true;
+    currentApp = null;
+    appFrame.src = 'about:blank';
+    if (lastTile && typeof lastTile.focus === 'function') {
+      try { lastTile.focus({ preventScroll: true }); } catch (_) {}
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.tile'), function(tile){
+    tile.addEventListener('click', function(){
+      lastTile = tile;
+      openApp(tile.getAttribute('data-app'));
+    });
   });
 
-  // 카카오톡 공유: JavaScript SDK(피드 카드)로 보내고, 실패하면 OS 공유/링크 복사로 대체합니다.
+  appBack.addEventListener('click', function(){ closeApp(); });
+  appFrame.addEventListener('load', function(){
+    if (!appStage.hidden && appFrame.src && appFrame.src !== 'about:blank') appLoading.hidden = true;
+  });
+
+  /* ── 카카오톡 공유 ── */
   var KAKAO_JS_KEY = 'ae8d916ac7fccf395d83e6d5a64acd14';
   var SHARE_URL = 'https://bbqngkkc1-cloud.github.io/nongganun/';
   var SHARE_TITLE = '농가넌';
-  var SHARE_DESC = '농약 안전정보 조회 · 실시간 검색';
+  var SHARE_DESC = '안전성조사·분석·검색·비교 통합 허브';
   var SHARE_IMAGE = 'https://bbqngkkc1-cloud.github.io/nongganun/og-image.png';
 
   var kakaoShare = document.getElementById('kakaoShare');
@@ -203,7 +428,7 @@
 
   function shareFallback(){
     if (navigator.share) {
-      navigator.share({title: SHARE_TITLE, text: SHARE_DESC, url: SHARE_URL}).catch(function(err){
+      navigator.share({ title: SHARE_TITLE, text: SHARE_DESC, url: SHARE_URL }).catch(function(err){
         if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
         copyShareLink();
       });
@@ -239,11 +464,10 @@
     }
   });
 
-  // 런처 화면·아이콘·manifest를 캐시해 두어 다시 열 때 바로 뜨게 합니다.
-  // 판정 앱(script.google.com)과 소개 영상 요청은 서비스워커가 건드리지 않습니다.
+  /* ── 서비스워커: 런처 화면·아이콘·manifest 캐시 ── */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function(){
-      navigator.serviceWorker.register('./sw.js', {scope: './'}).catch(function(){});
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function(){});
     });
   }
 })();
