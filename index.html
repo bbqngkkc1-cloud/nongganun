@@ -68,14 +68,13 @@ h1{margin:0;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.05em
 .tile-target::before{content:"대상 · ";font-weight:650;color:#7a9082}
 
 /* ── 비공식 고지·개발자·버전 ── */
-.notice{margin:0 0 8px;padding:7px 10px;border-radius:12px;border:1px solid #e6e2c8;background:#fdfbf0;font-size:11px;line-height:1.4;color:#5c5a3d;flex-shrink:0}
+.notice{margin:0 0 6px;padding:5px 8px;border-radius:10px;border:1px solid #e6e2c8;background:#fdfbf0;font-size:10.5px;line-height:1.35;color:#5c5a3d;flex-shrink:0}
 .notice p{margin:0}
-.notice-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;font-weight:800;color:#145236}
-.notice-version{flex-shrink:0;padding:1px 7px;border-radius:999px;border:1px solid #cfe7da;background:#fff;font-size:10.5px;color:#3d5c4a}
-.notice-body{display:flex;align-items:flex-end;gap:8px}
-.notice-body p{flex:1;min-width:0}
-.notice-actions{flex-shrink:0}
-.notice-reopen{padding:3px 9px;white-space:nowrap;border-radius:999px;border:1px solid #b6dbc5;background:#fff;color:#145236;font:inherit;font-size:11px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.notice-meta{display:flex;align-items:center;gap:6px;margin-bottom:1px;font-weight:800;color:#145236}
+.notice-meta>span:first-child{flex:1;min-width:0}
+.notice-version{flex-shrink:0;padding:0 6px;border-radius:999px;border:1px solid #cfe7da;background:#fff;font-size:10px;color:#3d5c4a}
+.notice-body p span{display:block}
+.notice-reopen{flex-shrink:0;padding:2px 8px;white-space:nowrap;border-radius:999px;border:1px solid #b6dbc5;background:#fff;color:#145236;font:inherit;font-size:10.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .notice-reopen:focus-visible{outline:3px solid #78bd99;outline-offset:2px}
 
 /* ── 온보딩(설명단계) ── */
@@ -195,10 +194,9 @@ h1{margin:0;font-size:26px;line-height:1.1;font-weight:900;letter-spacing:-.05em
 </p>
 
 <section class="notice" aria-label="개발자 및 이용 안내">
-  <p class="notice-meta"><span>개발자 방한열(국립농산물품질관리원 경남지원)</span><span class="notice-version">v1.0.0</span></p>
+  <p class="notice-meta"><span>개발자 방한열(국립농산물품질관리원 경남지원)</span><span class="notice-version">v1.0.0</span><button id="onboardingReopen" class="notice-reopen" type="button">사용법 다시 보기</button></p>
   <div class="notice-body">
-    <p>본 앱은 공식 기관의 앱이 아니며, 개인이 제작한 참고용 도구입니다. 실제 조치는 관련 법령과 기관의 지침에 따르세요.</p>
-    <p class="notice-actions"><button id="onboardingReopen" class="notice-reopen" type="button">사용법 다시 보기</button></p>
+    <p><span>본 앱은 공식 기관의 앱이 아니며, 개인이 제작한 참고용 도구입니다.</span><span>실제 조치는 관련 법령과 기관의 지침에 따르세요.</span></p>
   </div>
 </section>
 
