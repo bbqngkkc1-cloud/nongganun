@@ -10,7 +10,7 @@
  */
 'use strict';
 
-var VERSION = 'v13';
+var VERSION = 'v14';
 var CACHE_PREFIX = 'nongganun-launcher-';
 var CACHE_NAME = CACHE_PREFIX + VERSION;
 
@@ -22,6 +22,7 @@ function scopePath() {
 var CORE_ASSETS = [
   './',
   './index.html',
+  './institutions.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
