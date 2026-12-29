@@ -10,7 +10,7 @@
  */
 'use strict';
 
-var VERSION = 'v18';
+var VERSION = 'v19';
 var CACHE_PREFIX = 'nongganun-launcher-';
 var CACHE_NAME = CACHE_PREFIX + VERSION;
 
