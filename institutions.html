@@ -132,6 +132,7 @@ var TYPES={safety:'안전성검사기관',geomjeong:'검정기관',feed:'사료�
 var REGIONS=['전체','경남','경기','강원','경북','충북','충남','전남','전북','제주'];
 var region='전체',type='all';
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmtValid(v){var m=String(v||'').match(/(\d{4})[-.](\d{1,2})[-.](\d{1,2})/);return m?m[1]+'. '+parseInt(m[2],10)+'. '+parseInt(m[3],10)+'.까지':String(v||'')}
 function renderRegions(){
   document.getElementById('regions').innerHTML=REGIONS.map(function(r){
     return '<button type="button" class="region-tile'+(region===r?' on':'')+'" data-k="'+r+'"><span class="r-name">'+r+'</span></button>';
@@ -170,7 +171,7 @@ function render(){
     }
     return '<article class="card"><button type="button" class="card-head" aria-expanded="false"><span class="name">'+esc(d.name)+'</span><span class="badge b-'+d.type+'">'+TYPES[d.type]+'</span>'
       +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>'
-      +'<div class="card-body"><div class="card-inner"><div class="meta"><b>분야</b> '+esc(d.field)+(d.sites?sitesHtml:'<br><b>소재지</b> '+esc(d.addr)+' ('+d.region+')')+'<br><b>대표자</b> '+esc(d.rep)+' · <b>지정번호</b> '+esc(d.no)+' · <b>유효기간</b> ~'+esc(d.valid)+'</div>'+call+'</div></div></article>';
+      +'<div class="card-body"><div class="card-inner"><div class="meta"><b>분야</b> '+esc(d.field)+(d.sites?sitesHtml:'<br><b>소재지</b> '+esc(d.addr)+' ('+d.region+')')+'<br><b>대표자</b> '+esc(d.rep)+' · <b>지정번호</b> '+esc(d.no)+' · <b>유효기간</b> '+esc(fmtValid(d.valid))+'</div>'+call+'</div></div></article>';
   }).join(''):'<p class="empty">조건에 맞는 기관이 없어요.</p>';
   Array.prototype.forEach.call(document.querySelectorAll('.card-head'),function(h){
     h.addEventListener('click',function(){
