@@ -79,6 +79,25 @@ h2::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-
 .guide-actions button{flex:1;min-height:46px;border-radius:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .guide-skip{border:1.5px solid #cfe6d8;background:#fff;color:#3d5c4a}
 .guide-next{border:0;background:linear-gradient(150deg,#1f7a50,#145236);color:#fff}
+/* UI patterns 2026-12-31: skeleton, press, back-to-top, clear, empty */
+button,.call{-webkit-tap-highlight-color:transparent;transition:transform .08s ease,filter .08s ease,background .12s,color .12s,box-shadow .12s}
+button:active,.call:active{transform:scale(.97);filter:brightness(.97)}
+.card-head:active{background:#eef7f1}
+.search-wrap{position:relative}
+.search-wrap .search{padding-right:52px}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:#e7f2eb;color:#145236;font-size:20px;font-weight:800;line-height:1;cursor:pointer}
+.search-clear:active{transform:translateY(-50%) scale(.92)}
+.search-clear[hidden]{display:none}
+.skel-card{height:54px;margin-bottom:8px;border-radius:16px;background:linear-gradient(100deg,#e7f2eb 40%,#f7fbf7 50%,#e7f2eb 60%);background-size:200% 100%;animation:skel 1.2s infinite}
+@keyframes skel{to{background-position:-200% 0}}
+.empty-box{padding:36px 16px;text-align:center;color:#5b7a68}
+.empty-box .empty-icon{font-size:34px;margin-bottom:8px}
+.empty-box p{margin:0 0 14px;font-weight:700;line-height:1.55}
+.empty-clear{min-height:44px;padding:10px 18px;border:0;border-radius:12px;background:linear-gradient(150deg,#1f7a50,#145236);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.to-top{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid #bfe3cf;background:#fff;color:#145236;font-size:20px;font-weight:900;box-shadow:0 6px 16px rgba(20,82,54,.25);cursor:pointer;z-index:40;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .18s,transform .18s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:active{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.skel-card{animation:none}button:active,.call:active{transform:none}.search-clear:active{transform:translateY(-50%)}}
 </style>
 </head>
 <body>
@@ -96,10 +115,10 @@ h2::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-
 <section class="panel" id="typePanel">
 <h2>기관 종류</h2>
 <div class="segment" id="types"></div>
-<input class="search" id="q" type="search" placeholder="기관명 · 소재지 · 분야 검색" aria-label="기관 검색">
+<div class="search-wrap"><input class="search" id="q" type="search" placeholder="기관명 · 소재지 · 분야 검색" aria-label="기관 검색"><button class="search-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>×</button></div>
 </section>
 <p class="count" id="count"></p>
-<div id="list"></div>
+<div id="list"><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div></div>
 <footer>
 <div class="foot-head"><img src="./icon.png" alt="농가넌"><div><p class="fh-title">농가넌</p><p class="fh-sub">민간기관 통합조회</p></div><div class="copy-badge">© 저작권 보호 저작물</div></div>
 <div class="src-box">
@@ -172,7 +191,7 @@ function render(){
     return '<article class="card"><button type="button" class="card-head" aria-expanded="false"><span class="name">'+esc(d.name)+'</span><span class="badge b-'+d.type+'">'+TYPES[d.type]+'</span>'
       +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>'
       +'<div class="card-body"><div class="card-inner"><div class="meta"><b>분야</b> '+esc(d.field)+(d.sites?sitesHtml:'<br><b>소재지</b> '+esc(d.addr)+' ('+d.region+')')+'<br><b>대표자</b> '+esc(d.rep)+' · <b>지정번호</b> '+esc(d.no)+' · <b>유효기간</b> '+esc(fmtValid(d.valid))+'</div>'+call+'</div></div></article>';
-  }).join(''):'<p class="empty">조건에 맞는 기관이 없어요.</p>';
+  }).join(''):'<div class="empty-box"><div class="empty-icon" aria-hidden="true">🔍</div><p>조건에 맞는 기관이 없어요.<br>검색어나 지역·종류 조건을 바꿔 보세요.</p><button type="button" class="empty-clear" id="emptyClear">검색어 지우기</button></div>';
   Array.prototype.forEach.call(document.querySelectorAll('.card-head'),function(h){
     h.addEventListener('click',function(){
       var card=h.parentNode,open=card.classList.toggle('open');
@@ -182,6 +201,24 @@ function render(){
 }
 document.getElementById('q').addEventListener('input',render);
 render();
+
+
+/* 검색 지우기 · 엠티 스테이트 · 맨 위로 */
+var qInput=document.getElementById('q'),qClear=document.getElementById('qClear');
+function syncClear(){qClear.hidden=!qInput.value;}
+qInput.addEventListener('input',syncClear);syncClear();
+qClear.addEventListener('click',function(){qInput.value='';syncClear();render();qInput.focus();});
+document.getElementById('list').addEventListener('click',function(e){
+  if(e.target&&e.target.id==='emptyClear'){qInput.value='';syncClear();render();qInput.focus();}
+});
+var toTop=document.createElement('button');
+toTop.className='to-top';toTop.type='button';toTop.textContent='↑';
+toTop.setAttribute('aria-label','맨 위로 이동');
+document.body.appendChild(toTop);
+window.addEventListener('scroll',function(){
+  toTop.classList.toggle('show',window.scrollY>600);
+},{passive:true});
+toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
 
 /* 사용 안내 (다른 농가넌 앱과 동일 방식) */
 var GUIDE=[
