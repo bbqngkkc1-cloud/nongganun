@@ -189,6 +189,24 @@ button:active{transform:scale(.94);filter:brightness(.9)}
 /* UI 15 pull-to-refresh */
 .ptr{position:fixed;left:50%;top:8px;transform:translate(-50%,-60px);z-index:3000;background:#145236;color:#fff;font-size:13px;font-weight:800;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(18,45,33,.3);opacity:0;transition:opacity .2s;pointer-events:none}
 .ptr.show{opacity:1}
+
+/* UI 16 shared-element transition: 카드가 커져 앱 스테이지로 이어짐 */
+.shared-clone{position:fixed;z-index:2600;margin:0;pointer-events:none;overflow:hidden;will-change:left,top,width,height,opacity}
+.shared-clone .tile-icon{transform-origin:left top}
+
+/* UI 18 fan-out: 메뉴 카드가 부채꼴로 펼쳐졌다가 격자로 정착 */
+.hub.fan-in .tile{transform-origin:50% 130%;animation:fanSettle .7s cubic-bezier(.22,1.15,.36,1) backwards}
+.hub.fan-in .tile:nth-child(1){--fan-r:-8deg;--fan-x:26px;animation-delay:0ms}
+.hub.fan-in .tile:nth-child(2){--fan-r:8deg;--fan-x:-26px;animation-delay:70ms}
+.hub.fan-in .tile:nth-child(3){--fan-r:-6deg;--fan-x:20px;animation-delay:140ms}
+.hub.fan-in .tile:nth-child(4){--fan-r:6deg;--fan-x:-20px;animation-delay:210ms}
+.hub.fan-in .tile:nth-child(5){--fan-r:-3deg;--fan-x:0px;animation-delay:280ms}
+@keyframes fanSettle{
+  0%{opacity:0;transform:translate(var(--fan-x,0),26px) rotate(var(--fan-r,0deg)) scale(.88)}
+  55%{opacity:1}
+  100%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){.hub.fan-in .tile{animation:none}}
 </style>
 </head>
 <body>
@@ -424,6 +442,58 @@ button:active{transform:scale(.94);filter:brightness(.9)}
   var appLoadingShownAt = 0;
   var appLoadingTimer = null;
 
+  /* UI 16 공유 요소 전환: 누른 카드 복제본이 전체화면으로 커지고(열기),
+     돌아올 때는 전체화면에서 원래 카드 자리로 축소 복귀한다. */
+  var sharedClone = null;
+  function motionOK(){
+    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      && typeof Element !== 'undefined' && Element.prototype.animate;
+  }
+  function makeSharedClone(tile, rect){
+    if (sharedClone) { sharedClone.remove(); sharedClone = null; }
+    var clone = tile.cloneNode(true);
+    clone.classList.add('shared-clone');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.tabIndex = -1;
+    clone.style.left = rect.left + 'px';
+    clone.style.top = rect.top + 'px';
+    clone.style.width = rect.width + 'px';
+    clone.style.height = rect.height + 'px';
+    document.body.appendChild(clone);
+    sharedClone = clone;
+    return clone;
+  }
+  function sharedExpand(tile){
+    if (!tile || !motionOK()) return;
+    var rect = tile.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var clone = makeSharedClone(tile, rect);
+    var anim = clone.animate([
+      { left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px', borderRadius: '16px', opacity: 1 },
+      { opacity: 1, offset: 0.62 },
+      { left: '0px', top: '0px', width: window.innerWidth + 'px', height: window.innerHeight + 'px', borderRadius: '0px', opacity: 0 }
+    ], { duration: 440, easing: 'cubic-bezier(.32,.72,.24,1)', fill: 'forwards' });
+    anim.onfinish = anim.oncancel = function(){
+      if (sharedClone === clone) sharedClone = null;
+      clone.remove();
+    };
+  }
+  function sharedShrink(tile){
+    if (!tile || !motionOK()) return;
+    var rect = tile.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var clone = makeSharedClone(tile, { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight });
+    var anim = clone.animate([
+      { left: '0px', top: '0px', width: window.innerWidth + 'px', height: window.innerHeight + 'px', borderRadius: '0px', opacity: 0 },
+      { opacity: 1, offset: 0.3 },
+      { left: rect.left + 'px', top: rect.top + 'px', width: rect.width + 'px', height: rect.height + 'px', borderRadius: '16px', opacity: 1 }
+    ], { duration: 400, easing: 'cubic-bezier(.32,.72,.24,1)', fill: 'forwards' });
+    anim.onfinish = anim.oncancel = function(){
+      if (sharedClone === clone) sharedClone = null;
+      clone.remove();
+    };
+  }
+
   function openApp(key){
     var app = APPS[key];
     if (!app) return;
@@ -444,6 +514,7 @@ button:active{transform:scale(.94);filter:brightness(.9)}
     appStage.hidden = false;
     document.body.classList.add('app-open');
     appFrame.src = app.url;
+    if (lastTile && lastTile.getAttribute('data-app') === key) sharedExpand(lastTile);
   }
 
   function closeApp(){
@@ -454,6 +525,7 @@ button:active{transform:scale(.94);filter:brightness(.9)}
     appLoading.hidden = true;
     currentApp = null;
     appFrame.src = 'about:blank';
+    sharedShrink(lastTile);
     if (lastTile && typeof lastTile.focus === 'function') {
       try { lastTile.focus({ preventScroll: true }); } catch (_) {}
     }
@@ -705,6 +777,28 @@ button:active{transform:scale(.94);filter:brightness(.9)}
     else{ptr.classList.remove('show');ptr.style.transform='translate(-50%,-60px)';}
     startY=null;pulling=false;
   },{passive:true});
+})();
+
+/* UI 18 부채꼴 카드 펼침: 첫 진입 시 메뉴 5개가 부채꼴로 펼쳐졌다가 격자로 정착.
+   온보딩이 떠 있으면 닫힌 뒤에 재생해 가려지지 않게 한다. */
+(function(){
+  var hub=document.querySelector('.hub');if(!hub)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function play(){
+    hub.classList.remove('fan-in');
+    void hub.offsetWidth;
+    hub.classList.add('fan-in');
+    setTimeout(function(){hub.classList.remove('fan-in');},1250);
+  }
+  var onboarding=document.getElementById('onboarding');
+  if(onboarding&&!onboarding.hidden&&window.MutationObserver){
+    var obs=new MutationObserver(function(){
+      if(onboarding.hidden){obs.disconnect();requestAnimationFrame(play);}
+    });
+    obs.observe(onboarding,{attributes:true,attributeFilter:['hidden']});
+  }else{
+    requestAnimationFrame(play);
+  }
 })();
 </script>
 </body>
