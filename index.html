@@ -207,10 +207,69 @@ button:active{transform:scale(.94);filter:brightness(.9)}
   100%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){.hub.fan-in .tile{animation:none}}
+
+/* ── 디자인 개선 12포인트 (2026-12-31) ── */
+/* 12 이중 테두리 해소 + 2 한 화면 밀도 완화: 컨테이너 테두리·바깥 여백 제거, 콘텐츠 자연 흐름+스크롤 */
+html{background:#fff}
+.layout{padding:0;align-items:stretch}
+.shell{max-width:480px;max-height:none;height:100dvh;border:0;border-radius:0;box-shadow:none;background:#fff;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+/* 9 헤더 비중 축소 */
+.hero{gap:9px;margin-bottom:10px}
+.hero-icon{width:46px;height:46px;border-radius:12px}
+h1{font-size:24px}
+.hero-sub{font-weight:600;color:#33503f}
+.version-badge{position:static;flex-shrink:0;align-self:flex-start;margin-top:2px;padding:2px 8px;font-size:10.5px;font-weight:700;color:#486656}
+/* 9 삼행시 축소 + 첫 글자 강조, 6 사용법 버튼 44px */
+.poem{padding:6px 10px 6px 12px;margin-bottom:10px}
+.poem-line{font-size:13px;line-height:1.5}
+.poem-line b{font-weight:900;color:#0a6b3a;font-size:14px}
+.notice-reopen{min-height:44px;padding:10px 14px;font-size:12px}
+/* 3 카드 색상 통일: 배경 흰색/연한 초록, 아이콘에만 색 */
+.hub{gap:9px;margin-bottom:12px}
+.tile{--tile-bg:#f2f8f4;--tile-border:#d9e9de;--tile-shadow:#d3e4d8;min-height:98px;padding:11px 12px 10px;background:#fff}
+.tile[data-app]{--tile-bg:#f2f8f4;--tile-border:#d9e9de;--tile-shadow:#d3e4d8}
+.tile[data-app="search"]{--tile-accent:#4d7c0f;--icon-hi:#a3d635;--icon-lo:#4d7c0f}
+.tile[data-app="survey"]{--tile-accent:#0369a1;--icon-hi:#22b8cf;--icon-lo:#0369a1}
+.tile[data-app="institutions"]{--tile-accent:#6d28d9;--icon-hi:#a78bfa;--icon-lo:#6d28d9;min-height:0}
+/* 3·4 준비 중 MRL: 채도 낮춤, 배지 카드 모서리로 분리 */
+.tile[data-app="mrl"]{--tile-accent:#8a8f8b;--icon-hi:#b9beb9;--icon-lo:#7d837d;background:#f7f7f5}
+.tile.is-beta .tile-head{padding-right:0}
+.tile.is-beta .tile-icon{opacity:.75;filter:saturate(.35)}
+.tile.is-beta .tile-title{color:#4c554e}
+.tile-badge{top:-9px;right:10px;background:#eef0ee;border-color:#d4d8d4;color:#5c665e;box-shadow:none}
+.tile-title{font-size:14px}
+/* 5 글자 위계 + 7 보조 글자 대비 */
+.tile-sub{margin-top:6px;font-size:12px;font-weight:400;color:#3d5547}
+.tile-target{font-size:11px;font-weight:600;color:#486656}
+.tile-target::before{color:#5b7263;font-weight:500}
+.tile.is-beta .tile-target{color:#7a807a}
+/* 1·8 영상: 비율 고정 박스(검은 기둥 제거), 펼침 시 아래 요소 밀어내기 */
+.video-wrap{flex:none}
+.video-head h2{font-size:14px}
+.video-stage{flex:none;aspect-ratio:16/9;min-height:0;margin-bottom:12px;background:#0e2419}
+.video-stage video{object-fit:contain}
+/* 11 카카오 버튼 무게 축소 */
+.share{min-height:48px;font-size:14.5px;font-weight:700;border-radius:13px}
+.share-icon{width:20px;height:20px}
+/* 1·6·7 홈 화면 안내: 44px 행, 자연 흐름 */
+.guide{flex:none;font-size:13px;color:#33503f;margin-top:10px}
+.guide summary{min-height:44px;font-size:13.5px;align-items:center}
+.footnote{margin-top:14px;font-size:13px;line-height:1.6;color:#33503f;text-align:left}
+/* 6·10 온보딩: 높이 고정, 버튼 비율, 건너뛰기 버튼 형태 */
+.onboarding-card{height:min(560px,100%);display:flex;flex-direction:column}
+.onboarding-body{flex:1;overflow-y:auto}
+.onboarding-btn.is-skip{border:1px solid #d9e9de;background:#f2f8f4;color:#486656}
+#onboardingPrev{flex:1}
+.onboarding-btn.is-primary{flex:2}
+@media(max-width:360px){
+  .shell{padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+  .tile{min-height:94px;padding:10px}
+  .tile-title{font-size:13px}
+}
 </style>
 </head>
 <body>
-<span class="version-badge">v1.0.0</span>  <main class="layout">
+<main class="layout">
 <section class="shell" aria-label="농가넌">
 
 <header class="hero">
@@ -219,6 +278,7 @@ button:active{transform:scale(.94);filter:brightness(.9)}
     <h1>농가넌</h1>
     <p class="hero-sub">안전성조사·분석·검색·비교 통합 허브</p>
   </div>
+  <span class="version-badge">v1.0.0</span>
 </header>
 
 <div class="poem" aria-label="농가넌 삼행시">
@@ -268,7 +328,7 @@ button:active{transform:scale(.94);filter:brightness(.9)}
     <span class="tile-head"><span class="tile-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8.5L12 3l8 5.5V21"/><path d="M2.5 21h19"/><path d="M9.5 21v-5h5v5"/><path d="M12 8.2v3M10.5 9.7h3"/></svg>
     </span><span class="tile-title">민간기관 통합조회</span></span>
-    <span class="tile-sub">안전성검사기관 · 검정기관 · 사료시험검사기관 지역별 조회와 전화 연결</span>
+    <span class="tile-sub">안전성검사·검정·사료시험검사기관 조회·전화</span>
     <span class="tile-target">안전성조사·분석 담당자용</span>
   </button>
 </nav>
@@ -277,7 +337,6 @@ button:active{transform:scale(.94);filter:brightness(.9)}
 <section class="video-wrap" aria-label="농가넌 소개 영상">
   <div class="video-head">
     <h2>농가넌 소개 영상</h2>
-    <span class="video-hint">탭하면 소리를 켜고 크게 봐요</span>
   </div>
   <div id="videoStage" class="video-stage" role="region" aria-label="농가넌 소개 영상 미리보기">
     <button id="videoOpen" class="video-open" type="button" aria-label="농가넌 소개 영상 소리 켜고 크게 보기"></button>
@@ -653,11 +712,11 @@ button:active{transform:scale(.94);filter:brightness(.9)}
     {
       title: '메뉴 다섯 가지와 대상',
       body: '<ul>'
-        + '<li><b>잔류농약 결과판정</b> — 검사 결과 바로 판정<br><span class="ob-target">안전성분석 담당자용</span></li>'
-        + '<li><b>농약 검색</b> — 와우! 농약 검색 1초컷<br><span class="ob-target">안전성조사·분석 담당자용</span></li>'
-        + '<li><b>지역 농산물 DB</b> — 지역·시기별 농산물 정보<br><span class="ob-target">안전성조사 담당자용</span></li>'
-        + '<li><b>잔류농약 MRL 비교</b> — 국가별 기준 비교 (준비 중)<br><span class="ob-target">안전성분석 담당자용</span></li>'
-        + '<li><b>민간기관 통합조회</b> — 안전성검사기관·검정기관·사료시험검사기관 지역별 조회<br><span class="ob-target">안전성조사·분석 담당자용</span></li>'
+        + '<li><b>잔류농약 결과판정</b><br><span class="ob-target">안전성분석 담당자용</span></li>'
+        + '<li><b>농약 검색</b><br><span class="ob-target">안전성조사·분석 담당자용</span></li>'
+        + '<li><b>지역 농산물 DB</b><br><span class="ob-target">안전성조사 담당자용</span></li>'
+        + '<li><b>잔류농약 MRL 비교</b> (준비 중)<br><span class="ob-target">안전성분석 담당자용</span></li>'
+        + '<li><b>민간기관 통합조회</b><br><span class="ob-target">안전성조사·분석 담당자용</span></li>'
         + '</ul>'
     },
     {
