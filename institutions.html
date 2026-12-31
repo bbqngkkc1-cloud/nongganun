@@ -380,8 +380,18 @@ if(window.top!==window){
     var c=e.data.context;if(!c||typeof c.crop!=='string'||typeof c.pesticide!=='string')return;
     // Institution designation records do not identify individual pesticides/crops.
   });
-  window.top.postMessage({type:'nongganun:ready'},location.origin);
+  window.top.postMessage({type:'nongganun:ready',help:true},location.origin);
 }
 </script>
+<style>#guideFab[data-hub-help="1"]{display:none!important}</style>
+<script>(function(){
+ var origin='https://bbqngkkc1-cloud.github.io';
+ window.addEventListener('message',function(e){
+  if(window.top===window||e.source!==window.top||e.origin!==origin||!e.data||typeof e.data!=='object')return;
+  var button=document.querySelector('#guideFab');if(!button)return;
+  if(e.data.type==='nongganun:context'&&e.data.hubHelp===true)button.setAttribute('data-hub-help','1');
+  if(e.data.type==='nongganun:help'){button.setAttribute('data-hub-help','1');button.click();}
+ });
+})();</script>
 </body>
 </html>
