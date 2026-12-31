@@ -266,6 +266,46 @@ h1{font-size:24px}
   .tile{min-height:94px;padding:10px}
   .tile-title{font-size:13px}
 }
+
+/* Unified navigation and compact launcher. Original artwork and palette retained. */
+:root{--nav-h:64px}
+.shell{height:100dvh;max-width:760px;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px)}
+.hub{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{min-height:90px;padding:11px;box-shadow:0 2px 0 var(--tile-shadow)}
+.tile[data-app="institutions"]{grid-column:auto}
+.tile[data-app="mrl"]{grid-column:1/-1;grid-row:3;min-height:64px;opacity:.88;cursor:not-allowed}
+.tile[data-app="mrl"] .tile-target{display:none}
+.tile[data-app="mrl"] .tile-sub{margin-left:44px}
+.poem{padding:5px 10px;margin-bottom:12px}
+.video-details{flex:none;border:1px solid #d9e9de;border-radius:12px;padding:0 12px;margin-bottom:10px}
+.video-details summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:800;color:#145236}
+.video-details .video-stage{max-height:220px}
+.video-details .video-stage.is-open{max-height:none}
+.video-details .video-head{display:none}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:2100;display:flex;justify-content:center;align-items:stretch;height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:3px 4px env(safe-area-inset-bottom);background:#fff;border-top:1px solid #d6e6db;box-shadow:0 -3px 18px #14523613}
+.bottom-nav button{width:20%;max-width:150px;min-height:44px;border:none;background:transparent;color:#466353;font:inherit;font-size:11px;font-weight:700;border-radius:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;line-height:1.3}
+.bottom-nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav button[aria-current="page"]{color:#145236;background:#edf8f1;font-weight:900}
+button:focus-visible,.bottom-nav button:focus-visible{outline:3px solid #78bd99;outline-offset:2px}
+.app-stage{bottom:calc(var(--nav-h) + env(safe-area-inset-bottom))}
+.app-body{padding-bottom:0}
+.app-bar{min-height:calc(48px + env(safe-area-inset-top))}
+.app-bar-spacer{visibility:visible;width:auto}
+.app-ext{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;color:white;border:0;border-radius:10px;text-decoration:none;font-size:18px;font-weight:850}.app-help{min-width:44px;height:44px;border:0;background:transparent;color:white;font:bold 17px system-ui;cursor:pointer}
+.context-line{flex-shrink:0;padding:4px 12px;background:#edf8f1;color:#145236;font-size:12px;display:flex;gap:8px;align-items:center;border-bottom:1px solid #dcebe1}
+.context-line[hidden]{display:none}.context-line span{flex:1;min-width:0;overflow-wrap:anywhere}
+.context-line button{background:white;color:#145236;border:1px solid #cfe6d8;border-radius:8px;min-height:36px;padding:4px 10px;font:inherit;font-weight:750}
+.app-load-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.app-load-actions[hidden]{display:none}
+.app-load-actions button,.app-load-actions a{background:white;color:#145236;border:1px solid #cfe6d8;border-radius:10px;padding:10px 16px;min-height:44px;font:inherit;text-decoration:none}
+.app-loading{text-align:center;padding:24px}
+.app-loading.is-error .app-skeleton{display:none}
+.app-loading.is-error{background:#edf8f1;color:#145236}
+.toast{bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom))}
+@media(max-width:360px){.shell{padding-bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom))}}
+@media(min-width:700px){.shell{padding-top:28px}.hero{margin-bottom:16px}.tile-title{font-size:16px}.tile{min-height:110px}.tile[data-app="mrl"]{min-height:70px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -316,7 +356,7 @@ h1{font-size:24px}
     <span class="tile-target">안전성조사 담당자용</span>
   </button>
 
-  <button class="tile is-beta" type="button" data-app="mrl">
+  <button class="tile is-beta" type="button" data-app="mrl" aria-disabled="true">
     <span class="tile-badge">준비 중</span>
     <span class="tile-head"><span class="tile-icon" aria-hidden="true">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="M7.5 20h9"/><path d="M5 7h14"/><path d="M5 7l-2.2 5.4a3.1 3.1 0 0 0 4.4 0L5 7z"/><path d="M19 7l-2.2 5.4a3.1 3.1 0 0 0 4.4 0L19 7z"/></svg>
@@ -334,17 +374,17 @@ h1{font-size:24px}
 </nav>
 
 <!-- 소개 영상: 최종 영상 nongganun-promo-hub-v3.mp4 -->
-<section class="video-wrap" aria-label="농가넌 소개 영상">
+<details class="video-details" id="videoDetails"><summary>농가넌 소개 영상 보기</summary><section class="video-wrap" aria-label="농가넌 소개 영상">
   <div class="video-head">
     <h2>농가넌 소개 영상</h2>
   </div>
   <div id="videoStage" class="video-stage" role="region" aria-label="농가넌 소개 영상 미리보기">
     <button id="videoOpen" class="video-open" type="button" aria-label="농가넌 소개 영상 소리 켜고 크게 보기"></button>
     <button id="videoClose" class="video-close" type="button" aria-label="영상 닫기">✕</button>
-    <video id="promoVideo" src="./nongganun-promo-hub-v3.mp4?v=13" autoplay muted loop playsinline preload="auto"></video>
+    <video id="promoVideo" src="./nongganun-promo-hub-v3.mp4?v=13" muted loop playsinline preload="metadata"></video>
     <span class="video-badge">🔇 탭하면 소리가 켜져요</span>
   </div>
-</section>
+</section></details>
 
 <button id="kakaoShare" class="button share" type="button" aria-label="농가넌을 카카오톡으로 공유하기">
   <svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.7c-5.35 0-9.7 3.37-9.7 7.52 0 2.6 1.72 4.88 4.32 6.4l-.95 3.3c-.1.36.3.66.62.45l3.94-2.55c.57.08 1.16.12 1.77.12 5.35 0 9.7-3.37 9.7-7.52S17.35 2.7 12 2.7z"/></svg>
@@ -372,17 +412,19 @@ h1{font-size:24px}
       <span>농가넌</span>
     </button>
     <p id="appTitle" class="app-title">농가넌</p>
-    <span class="app-bar-spacer" aria-hidden="true"></span>
+    <a class="app-ext" id="appOpenExternal" target="_blank" rel="noopener noreferrer" aria-label="현재 앱 새 탭에서 열기">↗</a><button type="button" class="app-help" id="appHelp" aria-label="사용법 다시 보기">?</button>
   </header>
+  <div class="context-line" id="contextLine" hidden><span id="contextText"></span><button type="button" id="contextClear">지우기</button></div>
   <div class="app-body">
     <div id="appLoading" class="app-loading">
       <div class="app-skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
-      <span id="appLoadingText">농가넌 실행 중…</span>
+      <span id="appLoadingText" role="status" aria-live="polite">농가넌 실행 중…</span><div class="app-load-actions" id="appLoadActions" hidden><button id="appRetry" type="button">다시 시도</button><a id="appExternal" target="_blank" rel="noopener noreferrer">새 탭에서 열기</a></div>
     </div>
     <iframe id="appFrame" class="app-frame" title="농가넌 웹 앱" allow="clipboard-read; clipboard-write; web-share"></iframe>
   </div>
 </div>
 
+<nav class="bottom-nav" aria-label="농가넌 공통 메뉴"><button type="button" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-7 9 7v10h-6v-7H9v7H3z"/></svg><span>홈</span></button><button type="button" data-nav="judge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 3h6v4H9zM8 13l3 3 5-6"/></svg><span>결과판정</span></button><button type="button" data-nav="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>농약 검색</span></button><button type="button" data-nav="survey"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v14c0 4 14 4 14 0V5M5 12c0 4 14 4 14 0"/></svg><span>지역 DB</span></button><button type="button" data-nav="institutions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M2 21h20M9 21v-6h6v6M12 7v5M9.5 9.5h5"/></svg><span>기관 조회</span></button></nav>
 <!-- 온보딩: 처음 방문 시 설명단계 (건너뛰기 가능, 다시 보기 버튼으로 재실행) -->
 <div id="onboarding" class="onboarding" hidden>
   <div class="onboarding-card" role="dialog" aria-modal="true" aria-labelledby="onboardingTitle" aria-describedby="onboardingBody">
@@ -443,6 +485,7 @@ h1{font-size:24px}
     var p = promoVideo.play();
     if (p && typeof p.catch === 'function') p.catch(function(){});
   }
+  document.getElementById('videoDetails').addEventListener('toggle',function(){if(this.open)playQuietly();else promoVideo.pause();});
   function openVideoWithSound(){
     videoStage.classList.add('is-open');
     promoVideo.muted = false;
@@ -553,61 +596,96 @@ h1{font-size:24px}
     };
   }
 
-  function openApp(key){
-    var app = APPS[key];
-    if (!app) return;
-    if (!app.url) { showToast(app.notice || '준비 중이에요!'); return; }
-    if (currentApp === key && !appStage.hidden) return;
-
-    if (videoStage.classList.contains('is-open')) closeVideoToMutedLoop();
-    try { promoVideo.pause(); } catch (_) {}
-    hideToast();
-
-    currentApp = key;
-    appTitle.textContent = app.title;
-    appFrame.title = app.title + ' · 농가넌';
-    appLoadingText.textContent = app.title + ' 여는 중…';
-    if (appLoadingTimer) { clearTimeout(appLoadingTimer); appLoadingTimer = null; }
-    appLoadingShownAt = Date.now();
-    appLoading.hidden = false;
-    appStage.hidden = false;
-    document.body.classList.add('app-open');
-    appFrame.src = app.url;
-    if (lastTile && lastTile.getAttribute('data-app') === key) sharedExpand(lastTile);
+  var appLoadActions=document.getElementById('appLoadActions'), appExternal=document.getElementById('appExternal');
+  var context={crop:'',pesticide:''}, readyWindow=null, readyOrigin=null, timeoutTimer=null, generation=0;
+  var knownKeys=['judge','search','survey','institutions'];
+  function safeContext(raw){
+    if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+    var result={crop:'',pesticide:''};
+    for(var k of ['crop','pesticide']){
+      if(raw[k]===undefined)continue;
+      if(typeof raw[k]!=='string'||raw[k].length>160||/[\u0000-\u001f\u007f]/.test(raw[k]))return null;
+      result[k]=raw[k].trim();
+    }return result;
   }
-
-  function closeApp(){
-    if (appLoadingTimer) { clearTimeout(appLoadingTimer); appLoadingTimer = null; }
-    if (appStage.hidden) return;
-    appStage.hidden = true;
-    document.body.classList.remove('app-open');
-    appLoading.hidden = true;
-    currentApp = null;
-    appFrame.src = 'about:blank';
-    sharedShrink(lastTile);
-    if (lastTile && typeof lastTile.focus === 'function') {
-      try { lastTile.focus({ preventScroll: true }); } catch (_) {}
-    }
+  function isWithinFrame(root,candidate,depth){
+    if(root===candidate)return true;if(depth>4)return false;
+    try{for(var i=0;i<Math.min(root.length,30);i++)if(isWithinFrame(root.frames[i],candidate,depth+1))return true;}catch(_){}
+    return false;
   }
-
-  Array.prototype.forEach.call(document.querySelectorAll('.tile'), function(tile){
-    tile.addEventListener('click', function(){
-      lastTile = tile;
-      openApp(tile.getAttribute('data-app'));
+  function trustedOrigin(origin,key){
+    if(key==='institutions')return origin===location.origin;
+    if(!knownKeys.includes(key))return false;
+    try{var u=new URL(origin);return u.protocol==='https:'&&!u.port&&u.origin===origin&&(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||/^[a-z0-9-]+-script\.googleusercontent\.com$/.test(u.hostname));}catch(_){return false;}
+  }
+  function updateContext(){
+    var parts=[];if(context.crop)parts.push('품목: '+context.crop);if(context.pesticide)parts.push('농약: '+context.pesticide);
+    document.getElementById('contextText').textContent=parts.join(' · ');
+    document.getElementById('contextLine').hidden=!parts.length;
+  }
+  function sendContext(target,origin){
+    if(!target||!trustedOrigin(origin,currentApp))return;
+    try{target.postMessage({type:'nongganun:context',context:{crop:context.crop,pesticide:context.pesticide}},origin);}catch(_){}
+  }
+  function syncNav(key){
+    document.querySelectorAll('[data-nav]').forEach(function(b){
+      if(b.dataset.nav===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     });
+  }
+  function clearTimers(){clearTimeout(timeoutTimer);clearTimeout(appLoadingTimer);timeoutTimer=appLoadingTimer=null;}
+  function showAppError(msg){
+    clearTimers();appLoading.classList.add('is-error');appLoadingText.textContent=msg;appLoadActions.hidden=false;appLoading.hidden=false;
+  }
+  function openApp(key,force){
+    if(!Object.prototype.hasOwnProperty.call(APPS,key))return;
+    var app=APPS[key];if(!app.url){showToast('잔류농약 MRL 비교는 정확성 검증 후 제공될 예정입니다.');return;}
+    if(currentApp===key&&!appStage.hidden&&!force){sendContext(readyWindow,readyOrigin);return;}
+    if(videoStage.classList.contains('is-open'))closeVideoToMutedLoop();
+    try{promoVideo.pause();}catch(_){}
+    hideToast();clearTimers();generation++;var token=generation;
+    readyWindow=readyOrigin=null;currentApp=key;syncNav(key);updateContext();
+    appTitle.textContent=app.title;appLoadingText.textContent=app.title+' 여는 중…';
+    appLoading.classList.remove('is-error');appLoadActions.hidden=true;appLoading.hidden=false;
+    appStage.hidden=false;document.body.classList.add('app-open');
+    appExternal.href=new URL(app.url,location.href).href;document.getElementById('appOpenExternal').href=appExternal.href;
+    // A new iframe per navigation isolates delayed responses from previous apps.
+    var frame=appFrame.cloneNode(false);frame.removeAttribute('src');frame.title=app.title+' · 농가넌';
+    frame.addEventListener('load',function(){
+      if(token!==generation||frame!==appFrame||appStage.hidden)return;
+      clearTimers();
+      if(!navigator.onLine&&key!=='institutions'){showAppError('인터넷 연결이 끊어졌습니다. 연결을 확인한 뒤 다시 시도해 주세요.');return;}
+      appLoading.hidden=true;
+      sendContext(frame.contentWindow,new URL(app.url,location.href).origin);
+      sendContext(readyWindow,readyOrigin);
+    });
+    frame.addEventListener('error',function(){if(token===generation)showAppError('서비스를 열지 못했습니다. 다시 시도해 주세요.');});
+    frame.src=app.url;appFrame.replaceWith(frame);appFrame=frame;
+    timeoutTimer=setTimeout(function(){if(token===generation)showAppError('응답이 지연되고 있습니다. 다시 시도하거나 새 탭에서 열어 주세요.');},15000);
+    if(!navigator.onLine&&key!=='institutions')showAppError('인터넷 연결이 끊어졌습니다. 연결을 확인한 뒤 다시 시도해 주세요.');
+  }
+  function closeApp(){
+    clearTimers();generation++;readyWindow=readyOrigin=null;currentApp=null;syncNav('home');
+    if(appStage.hidden)return;
+    appStage.hidden=true;document.body.classList.remove('app-open');appLoading.hidden=true;
+    appFrame.src='about:blank';
+    if(lastTile&&typeof lastTile.focus==='function')try{lastTile.focus({preventScroll:true});}catch(_){}
+  }
+  document.querySelectorAll('.tile').forEach(function(tile){tile.addEventListener('click',function(){lastTile=tile;openApp(tile.dataset.app);});});
+  document.querySelectorAll('[data-nav]').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.nav==='home')closeApp();else openApp(b.dataset.nav);});});
+  appBack.addEventListener('click',closeApp);
+  document.getElementById('appRetry').addEventListener('click',function(){if(currentApp)openApp(currentApp,true);});
+  document.getElementById('appHelp').addEventListener('click',function(){openOnboarding();});
+  document.getElementById('contextClear').addEventListener('click',function(){context={crop:'',pesticide:''};updateContext();sendContext(readyWindow,readyOrigin);});
+  window.addEventListener('message',function(event){
+    if(!currentApp||appStage.hidden||!event.source||!trustedOrigin(event.origin,currentApp)||!isWithinFrame(appFrame.contentWindow,event.source,0))return;
+    var data=event.data;if(!data||typeof data!=='object'||Array.isArray(data))return;
+    if(data.type==='nongganun:ready'){readyWindow=event.source;readyOrigin=event.origin;sendContext(readyWindow,readyOrigin);return;}
+    if(data.type==='nongganun:navigate'&&knownKeys.includes(data.app)){
+      var next=safeContext(data.context);if(!next)return;
+      context=next;updateContext();openApp(data.app);
+    }
   });
-
-  appBack.addEventListener('click', function(){ closeApp(); });
-  appFrame.addEventListener('load', function(){
-    if (appStage.hidden || !appFrame.src || appFrame.src === 'about:blank') return;
-    /* 스켈레톤 최소 600ms 표시 */
-    var wait = Math.max(0, 600 - (Date.now() - appLoadingShownAt));
-    if (appLoadingTimer) clearTimeout(appLoadingTimer);
-    appLoadingTimer = setTimeout(function(){
-      appLoadingTimer = null;
-      if (!appStage.hidden) appLoading.hidden = true;
-    }, wait);
-  });
+  window.addEventListener('offline',function(){if(currentApp&&currentApp!=='institutions')showAppError('인터넷 연결이 끊어졌습니다. 다시 연결한 뒤 시도해 주세요.');});
 
   /* ── 카카오톡 공유 ── */
   var KAKAO_JS_KEY = 'ae8d916ac7fccf395d83e6d5a64acd14';

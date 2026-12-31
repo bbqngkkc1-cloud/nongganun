@@ -101,7 +101,7 @@ button:active,.call:active{transform:scale(.94);filter:brightness(.88);box-shado
 .segment{position:relative}
 .segment .tab-pill{position:absolute;left:0;top:0;border-radius:12px;background:#fff;box-shadow:0 3px 10px rgba(18,45,33,.14);pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1)}
 .segment button{position:relative;z-index:1}
-.segment button.on{background:transparent;box-shadow:none}
+.segment button.on{background:white;box-shadow:0 3px 10px rgba(18,45,33,.14)}
 .odo{display:inline-flex;overflow:hidden;vertical-align:-.12em;font-variant-numeric:tabular-nums;color:#145236;font-size:15px}
 .odo-digit{display:inline-block;height:1em;line-height:1;overflow:hidden}
 .odo-strip{display:flex;flex-direction:column;transition:transform .65s cubic-bezier(.22,1,.36,1)}
@@ -118,6 +118,26 @@ button:active,.call:active{transform:scale(.94);filter:brightness(.88);box-shado
 .ptr{position:fixed;left:50%;top:8px;transform:translate(-50%,-60px);z-index:3000;background:#145236;color:#fff;font-size:13px;font-weight:800;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(18,45,33,.3);opacity:0;transition:opacity .2s;pointer-events:none}
 .ptr.show{opacity:1}
 @media(prefers-reduced-motion:reduce){#list .card{animation:none}}
+
+.region-tile{flex-direction:column;gap:1px;padding:7px 2px;min-height:54px}.r-count{font-size:12px;font-weight:700}
+.filter-note{font-size:12px;color:#486656;margin:0 0 10px}
+.select-label{display:block;margin:12px 0 5px;font-weight:800;font-size:14px;color:#145236}
+.category-select{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #cfe6d8;border-radius:12px;background:white;color:#145236;font:inherit}
+.card-head{align-items:flex-start}.name{display:flex;flex-direction:column;gap:4px}
+.card-summary{font-size:12px;color:#486656;font-weight:650;line-height:1.45}
+.card-body[hidden]{display:none}.card.open .card-body{max-height:none}
+.card-body{max-height:none;transition:none}
+.site{border:1px solid #d8eadd}
+.phone-note{display:block;color:#65531d;font-size:13px;font-weight:650;margin-top:7px}
+.site .phone-note{margin-top:6px}
+.call{font-size:13px;padding:10px 12px;white-space:normal;overflow-wrap:anywhere}
+.count{font-variant-numeric:tabular-nums}
+.search-wrap{margin-top:12px}.search-wrap .search{margin-top:0}.search-clear{z-index:3}
+#list .card{animation:none}
+.guide-card{max-height:calc(100vh - 24px);overflow:auto}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #78bd99;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -129,15 +149,15 @@ button:active,.call:active{transform:scale(.94);filter:brightness(.88);box-shado
 </header>
 <main>
 <section class="panel" id="regionPanel">
-<h2>관할 지역 선택</h2>
+<h2>관할 지역 선택</h2><p class="filter-note">관할 지역은 실제 소재지와 다를 수 있습니다. 숫자는 지정 건수입니다(중복 기관 포함).</p>
 <div class="region-grid" id="regions"></div>
 </section>
 <section class="panel" id="typePanel">
 <h2>기관 종류</h2>
 <div class="segment" id="types"></div>
-<div class="search-wrap"><div class="search-ghost" id="qGhost" aria-hidden="true"></div><input class="search" id="q" type="search" placeholder="기관명 · 소재지 · 분야 검색" aria-label="기관 검색"><button class="search-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>×</button></div>
+<label class="select-label" for="category">분석 분야</label><select id="category" class="category-select"><option value="">전체 분석 분야</option><option value="잔류농약">잔류농약</option><option value="중금속">중금속</option><option value="미생물">미생물</option><option value="독소">독소</option><option value="항생물질">항생물질</option><option value="동물용의약품">동물용의약품</option><option value="무기성분">무기성분</option><option value="이화학">이화학</option><option value="품위">품위</option><option value="품종">품종</option><option value="일반성분">일반성분</option></select><p class="filter-note">지정 자료의 명시된 분석 분야를 검색합니다. 세부 분석 가능 여부는 기관에 확인하세요.</p><div class="search-wrap"><div class="search-ghost" id="qGhost" aria-hidden="true"></div><input class="search" id="q" type="search" placeholder="기관명 · 소재지 · 분야 검색" aria-label="기관 검색"><button class="search-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>×</button></div>
 </section>
-<p class="count" id="count"></p>
+<p class="count" id="count" role="status" aria-live="polite"></p>
 <div id="list"><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div></div>
 <footer>
 <div class="foot-head"><img src="./icon.png" alt="농가넌"><div><p class="fh-title">농가넌</p><p class="fh-sub">민간기관 통합조회</p></div><div class="copy-badge">© 저작권 보호 저작물</div></div>
@@ -172,85 +192,76 @@ var REGIONS=['전체','경남','경기','강원','경북','충북','충남','전
 var region='전체',type='all';
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmtValid(v){var m=String(v||'').match(/(\d{4})[-.](\d{1,2})[-.](\d{1,2})/);return m?m[1]+'. '+parseInt(m[2],10)+'. '+parseInt(m[3],10)+'.까지':String(v||'')}
-function renderRegions(){
-  document.getElementById('regions').innerHTML=REGIONS.map(function(r){
-    return '<button type="button" class="region-tile'+(region===r?' on':'')+'" data-k="'+r+'"><span class="r-name">'+r+'</span></button>';
-  }).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('.region-tile'),function(b){b.addEventListener('click',function(){region=b.getAttribute('data-k');render()})});
+
+function queryText(){return document.getElementById('q').value.trim().toLowerCase()}
+function categoryText(){return document.getElementById('category').value}
+function categoryMatch(d,category){
+  if(!category)return true;
+  // Prefer branch-specific fields when branch data exist; never infer capabilities.
+  var fields=d.sites?d.sites.map(function(s){return s.items||''}).join(' '):d.field||'';
+  return fields.indexOf(category)>=0;
 }
-function moveTabPill(){
-  var box=document.getElementById('types'),pill=box.querySelector('.tab-pill'),on=box.querySelector('button.on');
-  if(!pill||!on)return;
-  pill.style.width=on.offsetWidth+'px';pill.style.height=on.offsetHeight+'px';
-  pill.style.transform='translate('+on.offsetLeft+'px,'+on.offsetTop+'px)';
+function filterRows(r,t,q,category){
+  return DATA.filter(function(d){
+    if(r!=='전체'&&d.region!==r)return false;
+    if(t!=='all'&&d.type!==t)return false;
+    if(!categoryMatch(d,category))return false;
+    var sites=(d.sites||[]).map(function(s){return [s.label,s.addr,s.items,s.phone||''].join(' ')}).join(' ');
+    return !q||[d.name,d.addr,d.field,d.rep,d.phone,d.phone2||'',d.no,sites].join(' ').toLowerCase().indexOf(q)>=0;
+  });
+}
+function renderRegions(){
+  var q=queryText(),category=categoryText(),box=document.getElementById('regions');
+  if(!box.querySelector('button')){
+    box.innerHTML=REGIONS.map(function(r){return '<button type="button" class="region-tile" data-k="'+r+'"><span class="r-name">'+r+'</span><small class="r-count"></small></button>'}).join('');
+    box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){region=b.dataset.k;render()})});
+  }
+  box.querySelectorAll('button').forEach(function(b){
+    b.classList.toggle('on',region===b.dataset.k);b.setAttribute('aria-pressed',String(region===b.dataset.k));
+    b.querySelector('.r-count').textContent=filterRows(b.dataset.k,type,q,category).length;
+  });
 }
 function renderTypes(){
-  var box=document.getElementById('types');
+  var box=document.getElementById('types'),q=queryText(),category=categoryText();
   if(!box.querySelector('button')){
     var vals=[{k:'all',label:'전체'}].concat(Object.keys(TYPES).map(function(t){return{k:t,label:TYPES[t]}}));
-    box.innerHTML='<span class="tab-pill" aria-hidden="true"></span>'+vals.map(function(v){
-      var n=v.k==='all'?DATA.length:DATA.filter(function(d){return d.type===v.k}).length;
-      return '<button type="button" data-k="'+v.k+'">'+v.label+'<small>'+n+'</small></button>';
-    }).join('');
-    Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.addEventListener('click',function(){type=b.getAttribute('data-k');render()})});
-    window.addEventListener('resize',moveTabPill);
+    box.innerHTML=vals.map(function(v){return '<button type="button" data-k="'+v.k+'">'+v.label+'<small></small></button>'}).join('');
+    box.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){type=b.dataset.k;render()})});
   }
-  Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===type)});
-  moveTabPill();
+  box.querySelectorAll('button').forEach(function(b){
+    b.classList.toggle('on',type===b.dataset.k);b.setAttribute('aria-pressed',String(type===b.dataset.k));
+    b.querySelector('small').textContent=filterRows(region,b.dataset.k,q,category).length;
+  });
 }
-var prevCount=null;
-function renderCount(prefix,n){
-  var el=document.getElementById('count');
-  var digits=String(n).split('');
-  var prev=(prevCount===null?digits.map(function(){return '0'}):String(prevCount).padStart(digits.length,'0').slice(-digits.length).split(''));
-  el.setAttribute('aria-label',prefix+' '+n);
-  el.innerHTML='<span aria-hidden="true">'+esc(prefix)+' <span class="odo">'+digits.map(function(d,i){
-    var strip='';for(var k=0;k<10;k++)strip+='<span>'+k+'</span>';
-    return '<span class="odo-digit"><span class="odo-strip" data-to="'+d+'" style="transform:translateY(-'+prev[i]+'em)">'+strip+'</span></span>';
-  }).join('')+'</span></span>';
-  requestAnimationFrame(function(){requestAnimationFrame(function(){
-    Array.prototype.forEach.call(el.querySelectorAll('.odo-strip'),function(st){st.style.transform='translateY(-'+st.getAttribute('data-to')+'em)'});
-  })});
-  prevCount=n;
+function phoneLink(phone,label){
+  var raw=String(phone||''),tel=raw.replace(/[^0-9+]/g,'');
+  if(!tel)return '<span class="phone-note">연락처 미확인</span>';
+  return '<a class="call" href="tel:'+esc(tel)+'">☎ '+esc(label)+' '+esc(raw)+'</a>';
 }
 function render(){
   renderRegions();renderTypes();
-  var q=document.getElementById('q').value.trim().toLowerCase();
-  var rows=DATA.filter(function(d){
-    if(region!=='전체'&&d.region!==region)return false;
-    if(type!=='all'&&d.type!==type)return false;
-    if(q&&(d.name+' '+d.addr+' '+d.field+' '+d.rep).toLowerCase().indexOf(q)<0)return false;
-    return true;
-  });
-  renderCount((region==='전체'?'전국':region)+' · '+(type==='all'?'전체 기관':TYPES[type]),rows.length);
+  var q=queryText(),category=categoryText(),rows=filterRows(region,type,q,category);
+  document.getElementById('count').textContent=(region==='전체'?'전국':region+' 관할')+' · '+(type==='all'?'전체 기관':TYPES[type])+(category?' · '+category:'')+' · 지정 '+rows.length+'건';
   document.getElementById('list').innerHTML=rows.length?rows.map(function(d,i){
-    var call='',sitesHtml='';
+    var call='',sitesHtml='',categoryMatchLabel='';
     if(d.sites){
-      sitesHtml='<br><b>소재지별 분석항목</b> ('+d.region+')'+d.sites.map(function(s){
-        var sc=s.phone?'<br><a class="call" href="tel:'+s.phone.replace(/[^0-9+]/g,'')+'">☎ '+esc(s.label)+' '+esc(s.phone)+'</a>':'';
-        return '<div class="site"><span class="slabel">'+esc(s.label)+'</span> '+esc(s.addr)+'<div class="sitems"><b>분석항목</b> '+esc(s.items)+'</div>'+sc+'</div>';
+      sitesHtml='<br><b>소재지별 분석항목</b>'+d.sites.map(function(s){
+        var branchMatches=!category||(s.items||'').indexOf(category)>=0;
+        return '<div class="site"><span class="slabel">'+esc(s.label)+'</span>'+(category?(branchMatches?' <strong>· 검색 분야 해당</strong>':' · 검색 분야 미기재'):'')+'<div>'+esc(s.addr)+'</div><div class="sitems"><b>분석항목</b> '+esc(s.items)+'</div>'+(s.phone?phoneLink(s.phone,'지점 연락처'):'<span class="phone-note">지점 직접 연락처 미확인 · 기관 대표 연락처로 문의</span>')+'</div>';
       }).join('')+(d.note?'<br>'+esc(d.note):'');
-      if(!d.sites.some(function(s){return s.phone}))call=d.phone?'<a class="call" href="tel:'+d.phone.replace(/[^0-9+]/g,'')+'">☎ '+esc(d.phone)+'</a>':'';
+      call=d.phone?phoneLink(d.phone,'기관 대표·참고 연락처'):'<span class="phone-note">기관 대표 연락처 미확인</span>';
     }else{
-      call=d.phone?'<a class="call" href="tel:'+d.phone.replace(/[^0-9+]/g,'')+'">☎ '+esc(d.phone)+'</a>':'';
-      if(d.phone2)call+=' <a class="call" href="tel:'+d.phone2.replace(/[^0-9+]/g,'')+'">☎ '+esc(d.phone2)+'</a>';
+      call=phoneLink(d.phone,'등록 연락처');if(d.phone2)call+=' '+phoneLink(d.phone2,'추가 등록 연락처');
     }
-    return '<article class="card" style="--d:'+(Math.min(i,12)*45)+'ms"><button type="button" class="card-head" aria-expanded="false"><span class="name">'+esc(d.name)+'</span><span class="badge b-'+d.type+'">'+TYPES[d.type]+'</span>'
-      +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>'
-      +'<div class="card-body"><div class="card-inner"><div class="meta"><b>분야</b> '+esc(d.field)+(d.sites?sitesHtml:'<br><b>소재지</b> '+esc(d.addr)+' ('+d.region+')')+'<br><b>대표자</b> '+esc(d.rep)+' · <b>지정번호</b> '+esc(d.no)+' · <b>유효기간</b> '+esc(fmtValid(d.valid))+'</div>'+call+'</div></div></article>';
-  }).join(''):'<div class="empty-box"><div class="empty-icon" aria-hidden="true">🔍</div><p>조건에 맞는 기관이 없어요.<br>검색어나 지역·종류 조건을 바꿔 보세요.</p><button type="button" class="empty-clear" id="emptyClear">검색어 지우기</button></div>';
-  Array.prototype.forEach.call(document.querySelectorAll('.card-head'),function(h){
-    h.addEventListener('click',function(){
-      var card=h.parentNode,open=card.classList.toggle('open');
-      h.setAttribute('aria-expanded',open?'true':'false');
-    });
-  });
+    var summary=(d.sites?d.sites.map(function(s){return s.label.replace(/^[①②③④⑤⑥⑦⑧⑨]\s*/,'')}).join(' / ')+' · 복수 소재지':d.addr);
+    return '<article class="card"><button type="button" class="card-head" aria-expanded="false" aria-controls="detail-'+i+'"><span class="name">'+esc(d.name)+'<span class="card-summary">관할 '+esc(d.region)+' · '+esc(summary)+'</span></span><span class="badge b-'+d.type+'">'+TYPES[d.type]+'</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>'+
+    '<div class="card-body" id="detail-'+i+'" hidden><div class="card-inner"><div class="meta"><b>관할 지역</b> '+esc(d.region)+'<br><b>분야</b> '+esc(d.field)+(d.sites?sitesHtml:'<br><b>실제 소재지</b> '+esc(d.addr))+'<br><b>대표자</b> '+esc(d.rep)+' · <b>지정번호</b> '+esc(d.no)+' · <b>유효기간</b> '+esc(fmtValid(d.valid))+'</div>'+call+'<p class="filter-note">연락처와 지정 유효 여부는 기관에 확인해 주세요.</p></div></div></article>';
+  }).join(''):'<div class="empty-box"><div class="empty-icon" aria-hidden="true">🔍</div><p>조건에 맞는 지정 정보가 없습니다.</p><button type="button" class="empty-clear" id="emptyClear">검색 조건 초기화</button></div>';
+  document.querySelectorAll('.card-head').forEach(function(h){h.addEventListener('click',function(){var card=h.parentNode,open=card.classList.toggle('open');h.setAttribute('aria-expanded',String(open));document.getElementById(h.getAttribute('aria-controls')).hidden=!open;});});
 }
 document.getElementById('q').addEventListener('input',render);
-/* 스켈레톤 최소 600ms 표시 후 목록 렌더 */
-renderRegions();renderTypes();
-setTimeout(render,600);
-
+document.getElementById('category').addEventListener('change',render);
+render();
 
 /* 검색 지우기 · 엠티 스테이트 · 맨 위로 */
 var qInput=document.getElementById('q'),qClear=document.getElementById('qClear');
@@ -258,7 +269,7 @@ function syncClear(){qClear.hidden=!qInput.value;}
 qInput.addEventListener('input',syncClear);syncClear();
 qClear.addEventListener('click',function(){qInput.value='';syncClear();render();qInput.focus();});
 document.getElementById('list').addEventListener('click',function(e){
-  if(e.target&&e.target.id==='emptyClear'){qInput.value='';syncClear();render();qInput.focus();}
+  if(e.target&&e.target.id==='emptyClear'){qInput.value='';region='전체';type='all';document.getElementById('category').value='';syncClear();render();qInput.focus();}
 });
 var toTop=document.createElement('button');
 toTop.className='to-top';toTop.type='button';toTop.textContent='↑';
@@ -272,9 +283,9 @@ toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smoot
 /* 사용 안내 (다른 농가넌 앱과 동일 방식) */
 var GUIDE=[
  {step:'WELCOME',title:'민간기관 통합조회 사용법',text:'안전성검사기관·검정기관·사료시험검사기관을 지역별로 조회하고 전화까지 연결할 수 있어요.',target:null},
- {step:'STEP 1/3',title:'관할 지역 선택',text:'먼저 관할 지역을 눌러 주세요. 서울·인천은 경기, 부산·울산은 경남처럼 광역시는 해당 지역에 포함돼 있어요.',target:'regionPanel'},
- {step:'STEP 2/3',title:'기관 종류 · 검색',text:'기관 종류를 고르거나 기관명·소재지·분야로 검색할 수 있어요.',target:'typePanel'},
- {step:'STEP 3/3',title:'기관 정보 펼치기 · 전화',text:'기관명을 누르면 분야·소재지·유효기간이 펼쳐지고, 전화 버튼으로 바로 전화할 수 있어요.',target:'list'}
+ {step:'STEP 1/3',title:'관할 지역 선택',text:'관할 지역은 실제 소재지와 다를 수 있으며 각 지정 건수를 표시합니다. 상세 주소는 기관 정보를 펼쳐 확인하세요.',target:'regionPanel'},
+ {step:'STEP 2/3',title:'기관 종류 · 검색',text:'기관 종류와 분석 분야를 선택하거나 기관명·실제 소재지로 검색할 수 있어요.',target:'typePanel'},
+ {step:'STEP 3/3',title:'기관 정보 펼치기 · 전화',text:'기관명을 누르면 지정 분야·소재지·유효기간과 연락처가 펼쳐집니다. 지점 연락처 미확인인 경우 기관 대표 연락처로 문의하세요.',target:'list'}
 ];
 var gi=0;
 function guideShow(){
@@ -305,13 +316,13 @@ function guideShow(){
 }
 function guideEnd(){
   document.getElementById('guideOverlay').classList.remove('show');
-  try{sessionStorage.setItem('institutions_guide_seen','1')}catch(e){}
+  try{localStorage.setItem('institutions_guide_seen','1')}catch(e){}
   window.scrollTo({top:0,behavior:'smooth'});
 }
 document.getElementById('guideNext').addEventListener('click',function(){if(gi<GUIDE.length-1){gi++;guideShow()}else guideEnd()});
 document.getElementById('guideSkip').addEventListener('click',guideEnd);
 document.getElementById('guideFab').addEventListener('click',function(){gi=0;guideShow()});
-var seen=false;try{seen=!!sessionStorage.getItem('institutions_guide_seen')}catch(e){}
+var seen=false;try{seen=!!localStorage.getItem('institutions_guide_seen')}catch(e){}
 if(!seen)setTimeout(function(){gi=0;guideShow()},400);
 
 /* UI 12 ghost suggestion + 15 pull-to-refresh */
@@ -362,6 +373,15 @@ if(!seen)setTimeout(function(){gi=0;guideShow()},400);
     startY=null;pulling=false;
   },{passive:true});
 })();
+// Same-origin hub bridge; context is informational, never a capability inference.
+if(window.top!==window){
+  window.addEventListener('message',function(e){
+    if(e.origin!==location.origin||e.source!==window.top||!e.data||e.data.type!=='nongganun:context')return;
+    var c=e.data.context;if(!c||typeof c.crop!=='string'||typeof c.pesticide!=='string')return;
+    // Institution designation records do not identify individual pesticides/crops.
+  });
+  window.top.postMessage({type:'nongganun:ready'},location.origin);
+}
 </script>
 </body>
 </html>
