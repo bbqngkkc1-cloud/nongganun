@@ -97,7 +97,16 @@ button:active,.call:active{transform:scale(.94);filter:brightness(.88);box-shado
 .to-top{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid #bfe3cf;background:#fff;color:#145236;font-size:20px;font-weight:900;box-shadow:0 6px 16px rgba(20,82,54,.25);cursor:pointer;z-index:40;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .18s,transform .18s}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}
 .to-top:active{transform:scale(.94)}
-@media(prefers-reduced-motion:reduce){.skel-card{animation:none}button:active,.call:active{transform:none}.search-clear:active{transform:translateY(-50%)}}
+/* UI patterns 6-10: tab pill, odometer */
+.segment{position:relative}
+.segment .tab-pill{position:absolute;left:0;top:0;border-radius:12px;background:#fff;box-shadow:0 3px 10px rgba(18,45,33,.14);pointer-events:none;transition:transform .32s cubic-bezier(.22,1,.36,1),width .32s cubic-bezier(.22,1,.36,1),height .32s cubic-bezier(.22,1,.36,1)}
+.segment button{position:relative;z-index:1}
+.segment button.on{background:transparent;box-shadow:none}
+.odo{display:inline-flex;overflow:hidden;vertical-align:-.12em;font-variant-numeric:tabular-nums;color:#145236;font-size:15px}
+.odo-digit{display:inline-block;height:1em;line-height:1;overflow:hidden}
+.odo-strip{display:flex;flex-direction:column;transition:transform .65s cubic-bezier(.22,1,.36,1)}
+.odo-strip span{display:block;height:1em;line-height:1}
+@media(prefers-reduced-motion:reduce){.skel-card{animation:none}button:active,.call:active{transform:none}.search-clear:active{transform:translateY(-50%)}.segment .tab-pill,.odo-strip{transition:none}}
 </style>
 </head>
 <body>
@@ -158,13 +167,40 @@ function renderRegions(){
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('.region-tile'),function(b){b.addEventListener('click',function(){region=b.getAttribute('data-k');render()})});
 }
+function moveTabPill(){
+  var box=document.getElementById('types'),pill=box.querySelector('.tab-pill'),on=box.querySelector('button.on');
+  if(!pill||!on)return;
+  pill.style.width=on.offsetWidth+'px';pill.style.height=on.offsetHeight+'px';
+  pill.style.transform='translate('+on.offsetLeft+'px,'+on.offsetTop+'px)';
+}
 function renderTypes(){
-  var vals=[{k:'all',label:'전체'}].concat(Object.keys(TYPES).map(function(t){return{k:t,label:TYPES[t]}}));
-  document.getElementById('types').innerHTML=vals.map(function(v){
-    var n=v.k==='all'?DATA.length:DATA.filter(function(d){return d.type===v.k}).length;
-    return '<button type="button" class="'+(type===v.k?'on':'')+'" data-k="'+v.k+'">'+v.label+'<small>'+n+'</small></button>';
-  }).join('');
-  Array.prototype.forEach.call(document.querySelectorAll('#types button'),function(b){b.addEventListener('click',function(){type=b.getAttribute('data-k');render()})});
+  var box=document.getElementById('types');
+  if(!box.querySelector('button')){
+    var vals=[{k:'all',label:'전체'}].concat(Object.keys(TYPES).map(function(t){return{k:t,label:TYPES[t]}}));
+    box.innerHTML='<span class="tab-pill" aria-hidden="true"></span>'+vals.map(function(v){
+      var n=v.k==='all'?DATA.length:DATA.filter(function(d){return d.type===v.k}).length;
+      return '<button type="button" data-k="'+v.k+'">'+v.label+'<small>'+n+'</small></button>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.addEventListener('click',function(){type=b.getAttribute('data-k');render()})});
+    window.addEventListener('resize',moveTabPill);
+  }
+  Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.toggle('on',b.getAttribute('data-k')===type)});
+  moveTabPill();
+}
+var prevCount=null;
+function renderCount(prefix,n){
+  var el=document.getElementById('count');
+  var digits=String(n).split('');
+  var prev=(prevCount===null?digits.map(function(){return '0'}):String(prevCount).padStart(digits.length,'0').slice(-digits.length).split(''));
+  el.setAttribute('aria-label',prefix+' '+n);
+  el.innerHTML='<span aria-hidden="true">'+esc(prefix)+' <span class="odo">'+digits.map(function(d,i){
+    var strip='';for(var k=0;k<10;k++)strip+='<span>'+k+'</span>';
+    return '<span class="odo-digit"><span class="odo-strip" data-to="'+d+'" style="transform:translateY(-'+prev[i]+'em)">'+strip+'</span></span>';
+  }).join('')+'</span></span>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    Array.prototype.forEach.call(el.querySelectorAll('.odo-strip'),function(st){st.style.transform='translateY(-'+st.getAttribute('data-to')+'em)'});
+  })});
+  prevCount=n;
 }
 function render(){
   renderRegions();renderTypes();
@@ -175,7 +211,7 @@ function render(){
     if(q&&(d.name+' '+d.addr+' '+d.field+' '+d.rep).toLowerCase().indexOf(q)<0)return false;
     return true;
   });
-  document.getElementById('count').textContent=(region==='전체'?'전국':region)+' · '+(type==='all'?'전체 기관':TYPES[type])+' '+rows.length;
+  renderCount((region==='전체'?'전국':region)+' · '+(type==='all'?'전체 기관':TYPES[type]),rows.length);
   document.getElementById('list').innerHTML=rows.length?rows.map(function(d,i){
     var call='',sitesHtml='';
     if(d.sites){

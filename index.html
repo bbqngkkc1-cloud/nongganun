@@ -132,6 +132,11 @@ button:active{transform:scale(.94);filter:brightness(.9)}
 .share-icon{width:19px;height:19px;flex-shrink:0;fill:currentColor}
 .share-status{margin:8px 0 0;font-size:12px;line-height:1.4;color:#486656;text-align:center}
 .share-status:empty{display:none}
+.share-status .check-draw{width:18px;height:18px;vertical-align:-4px;margin-right:6px;fill:none;stroke:#1f7a50;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.share-status .check-draw circle{stroke-dasharray:63;stroke-dashoffset:63;animation:checkDraw .5s ease forwards}
+.share-status .check-draw path{stroke-dasharray:14;stroke-dashoffset:14;animation:checkDraw .35s ease .35s forwards}
+@keyframes checkDraw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.share-status .check-draw circle,.share-status .check-draw path{animation:none;stroke-dashoffset:0}}
 .secondary{margin-top:8px;background:#edf8f1;border:1px solid #b6dbc5;color:#145236}
 .guide{margin-top:8px;padding-top:7px;flex-shrink:0;border-top:1px solid #e6f0ea;font-size:12.5px;line-height:1.5;color:#486656;text-align:left}
 .guide summary{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:#145236;cursor:pointer;list-style:none}
@@ -489,11 +494,17 @@ button:active{transform:scale(.94);filter:brightness(.9)}
     kakaoReady = false;
   }
 
-  function setShareStatus(text){ shareStatus.textContent = text; }
+  function setShareStatus(text, ok){
+    if (ok) {
+      shareStatus.innerHTML = '<svg class="check-draw" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>' + text;
+    } else {
+      shareStatus.textContent = text;
+    }
+  }
 
   function copyShareLink(){
     var done = function(ok){
-      setShareStatus(ok ? '링크를 복사했어요. 카카오톡에 붙여 넣어 보내세요.' : '이 주소를 복사해 보내 주세요: ' + SHARE_URL);
+      setShareStatus(ok ? '링크를 복사했어요. 카카오톡에 붙여 넣어 보내세요.' : '이 주소를 복사해 보내 주세요: ' + SHARE_URL, ok);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(SHARE_URL).then(function(){ done(true); }, function(){ legacyCopy(done); });
