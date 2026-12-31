@@ -107,6 +107,17 @@ button:active,.call:active{transform:scale(.94);filter:brightness(.88);box-shado
 .odo-strip{display:flex;flex-direction:column;transition:transform .65s cubic-bezier(.22,1,.36,1)}
 .odo-strip span{display:block;height:1em;line-height:1}
 @media(prefers-reduced-motion:reduce){.skel-card{animation:none}button:active,.call:active{transform:none}.search-clear:active{transform:translateY(-50%)}.segment .tab-pill,.odo-strip{transition:none}}
+
+/* UI patterns 11-15: stagger, ghost suggestion, pull-to-refresh */
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#list .card{animation:cardIn .38s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.search-wrap{background:#fbfdfb;border-radius:14px}
+.search-wrap .search{position:relative;z-index:2;background:transparent}
+.search-ghost{position:absolute;left:0;top:0;right:0;bottom:0;z-index:1;display:flex;align-items:center;padding:12px 62px 12px 16px;font-size:16px;line-height:1.5;white-space:pre;overflow:hidden;pointer-events:none;color:#9db8a9}
+.search-ghost .typed{color:transparent}
+.ptr{position:fixed;left:50%;top:8px;transform:translate(-50%,-60px);z-index:3000;background:#145236;color:#fff;font-size:13px;font-weight:800;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(18,45,33,.3);opacity:0;transition:opacity .2s;pointer-events:none}
+.ptr.show{opacity:1}
+@media(prefers-reduced-motion:reduce){#list .card{animation:none}}
 </style>
 </head>
 <body>
@@ -124,7 +135,7 @@ button:active,.call:active{transform:scale(.94);filter:brightness(.88);box-shado
 <section class="panel" id="typePanel">
 <h2>기관 종류</h2>
 <div class="segment" id="types"></div>
-<div class="search-wrap"><input class="search" id="q" type="search" placeholder="기관명 · 소재지 · 분야 검색" aria-label="기관 검색"><button class="search-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>×</button></div>
+<div class="search-wrap"><div class="search-ghost" id="qGhost" aria-hidden="true"></div><input class="search" id="q" type="search" placeholder="기관명 · 소재지 · 분야 검색" aria-label="기관 검색"><button class="search-clear" id="qClear" type="button" aria-label="검색어 지우기" hidden>×</button></div>
 </section>
 <p class="count" id="count"></p>
 <div id="list"><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div></div>
@@ -224,7 +235,7 @@ function render(){
       call=d.phone?'<a class="call" href="tel:'+d.phone.replace(/[^0-9+]/g,'')+'">☎ '+esc(d.phone)+'</a>':'';
       if(d.phone2)call+=' <a class="call" href="tel:'+d.phone2.replace(/[^0-9+]/g,'')+'">☎ '+esc(d.phone2)+'</a>';
     }
-    return '<article class="card"><button type="button" class="card-head" aria-expanded="false"><span class="name">'+esc(d.name)+'</span><span class="badge b-'+d.type+'">'+TYPES[d.type]+'</span>'
+    return '<article class="card" style="--d:'+(Math.min(i,12)*45)+'ms"><button type="button" class="card-head" aria-expanded="false"><span class="name">'+esc(d.name)+'</span><span class="badge b-'+d.type+'">'+TYPES[d.type]+'</span>'
       +'<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg></button>'
       +'<div class="card-body"><div class="card-inner"><div class="meta"><b>분야</b> '+esc(d.field)+(d.sites?sitesHtml:'<br><b>소재지</b> '+esc(d.addr)+' ('+d.region+')')+'<br><b>대표자</b> '+esc(d.rep)+' · <b>지정번호</b> '+esc(d.no)+' · <b>유효기간</b> '+esc(fmtValid(d.valid))+'</div>'+call+'</div></div></article>';
   }).join(''):'<div class="empty-box"><div class="empty-icon" aria-hidden="true">🔍</div><p>조건에 맞는 기관이 없어요.<br>검색어나 지역·종류 조건을 바꿔 보세요.</p><button type="button" class="empty-clear" id="emptyClear">검색어 지우기</button></div>';
@@ -302,6 +313,55 @@ document.getElementById('guideSkip').addEventListener('click',guideEnd);
 document.getElementById('guideFab').addEventListener('click',function(){gi=0;guideShow()});
 var seen=false;try{seen=!!sessionStorage.getItem('institutions_guide_seen')}catch(e){}
 if(!seen)setTimeout(function(){gi=0;guideShow()},400);
+
+/* UI 12 ghost suggestion + 15 pull-to-refresh */
+(function(){
+  var q=document.getElementById('q'),ghost=document.getElementById('qGhost'),sugg='';
+  function updateGhost(){
+    var v=q.value; sugg='';
+    if(v.trim()){
+      var lv=v.toLowerCase();
+      for(var i=0;i<DATA.length;i++){
+        var nm=DATA[i].name.replace(/^[\(（][^)）]*[\)）]\s*/,'').replace(/^㈜\s*/,'');
+        if(nm.toLowerCase().indexOf(lv)===0&&nm.length>v.length){sugg=nm;break;}
+      }
+    }
+    ghost.innerHTML=sugg?'<span class="typed">'+esc(q.value)+'</span>'+esc(sugg.slice(q.value.length)):'';
+  }
+  q.addEventListener('input',updateGhost);
+  q.addEventListener('keydown',function(e){
+    if(sugg&&(e.key==='Tab'||(e.key==='ArrowRight'&&q.selectionStart===q.value.length))){
+      e.preventDefault();q.value=sugg;updateGhost();
+      q.dispatchEvent(new Event('input',{bubbles:true}));
+    }
+  });
+  ghost.parentNode.addEventListener('click',function(e){
+    if(sugg&&e.target===ghost){q.value=sugg;updateGhost();q.dispatchEvent(new Event('input',{bubbles:true}));}
+  });
+  /* pull to refresh */
+  var ptr=document.createElement('div');ptr.className='ptr';ptr.textContent='↓ 당겨서 새로고침';
+  document.body.appendChild(ptr);
+  var startY=null,pulling=false;
+  document.addEventListener('touchstart',function(e){
+    if(window.scrollY<=0&&!document.querySelector('.guide-overlay.show')){startY=e.touches[0].clientY;pulling=false;}
+    else startY=null;
+  },{passive:true});
+  document.addEventListener('touchmove',function(e){
+    if(startY===null)return;
+    var dy=e.touches[0].clientY-startY;
+    if(dy>20&&window.scrollY<=0){
+      pulling=dy>80;
+      ptr.textContent=pulling?'↻ 놓으면 새로고침':'↓ 당겨서 새로고침';
+      ptr.style.transform='translate(-50%,'+Math.min(dy*0.5,64)+'px)';
+      ptr.classList.add('show');
+    }
+  },{passive:true});
+  document.addEventListener('touchend',function(){
+    if(pulling){ptr.textContent='↻ 새로고침 중…';setTimeout(function(){location.reload();},250);}
+    else{ptr.classList.remove('show');ptr.style.transform='translate(-50%,-60px)';}
+    startY=null;pulling=false;
+  },{passive:true});
+})();
 </script>
 </body>
 </html>

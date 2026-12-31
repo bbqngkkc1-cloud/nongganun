@@ -185,6 +185,10 @@ button:active{transform:scale(.94);filter:brightness(.9)}
   .tile.is-beta .tile-head{padding-right:50px}
 }
 .app-skeleton{width:min(340px,82vw);display:grid;gap:12px}.app-skeleton i{display:block;height:54px;border-radius:16px;border:1px solid rgba(143,227,187,.45);background:linear-gradient(100deg,rgba(212,243,230,.22) 35%,rgba(212,243,230,.62) 50%,rgba(212,243,230,.22) 65%);background-size:200% 100%;animation:skel .9s infinite}.app-skeleton i:first-child{height:86px}@keyframes skel{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.app-skeleton i{animation:none}button:active,.button:active{transform:none}}
+
+/* UI 15 pull-to-refresh */
+.ptr{position:fixed;left:50%;top:8px;transform:translate(-50%,-60px);z-index:3000;background:#145236;color:#fff;font-size:13px;font-weight:800;padding:9px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(18,45,33,.3);opacity:0;transition:opacity .2s;pointer-events:none}
+.ptr.show{opacity:1}
 </style>
 </head>
 <body>
@@ -673,6 +677,34 @@ button:active{transform:scale(.94);filter:brightness(.9)}
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function(){});
     });
   }
+})();
+
+/* UI 15 pull-to-refresh (hub shell; disabled while app stage open) */
+(function(){
+  var shell=document.querySelector('.shell');if(!shell)return;
+  var ptr=document.createElement('div');ptr.className='ptr';ptr.textContent='↓ 당겨서 새로고침';
+  document.body.appendChild(ptr);
+  var startY=null,pulling=false;
+  shell.addEventListener('touchstart',function(e){
+    var stage=document.getElementById('appStage');
+    if(shell.scrollTop<=0&&(!stage||stage.hidden)){startY=e.touches[0].clientY;pulling=false;}
+    else startY=null;
+  },{passive:true});
+  shell.addEventListener('touchmove',function(e){
+    if(startY===null)return;
+    var dy=e.touches[0].clientY-startY;
+    if(dy>20&&shell.scrollTop<=0){
+      pulling=dy>80;
+      ptr.textContent=pulling?'↻ 놓으면 새로고침':'↓ 당겨서 새로고침';
+      ptr.style.transform='translate(-50%,'+Math.min(dy*0.5,64)+'px)';
+      ptr.classList.add('show');
+    }
+  },{passive:true});
+  shell.addEventListener('touchend',function(){
+    if(pulling){ptr.textContent='↻ 새로고침 중…';setTimeout(function(){location.reload();},250);}
+    else{ptr.classList.remove('show');ptr.style.transform='translate(-50%,-60px)';}
+    startY=null;pulling=false;
+  },{passive:true});
 })();
 </script>
 </body>
