@@ -393,5 +393,28 @@ if(window.top!==window){
   if(e.data.type==='nongganun:help'){button.setAttribute('data-hub-help','1');button.click();}
  });
 })();</script>
+<style>
+.ng-meter-number{display:inline-block;white-space:nowrap}.ng-meter-digit{display:inline-block;position:relative;vertical-align:baseline;overflow:hidden;font-variant-numeric:tabular-nums;line-height:1em;height:1em}
+.ng-meter-digit.ng-meter-play{color:transparent}
+.ng-meter-digit.ng-meter-play::before{content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";white-space:pre;position:absolute;left:0;right:0;top:0;text-align:center;line-height:1em;color:var(--ng-meter-ink);animation:ngMeterRoll .55s cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--ng-meter-delay)}
+@keyframes ngMeterRoll{from{transform:translateY(0)}to{transform:translateY(var(--ng-meter-end))}}
+@media(prefers-reduced-motion:reduce){.ng-meter-digit.ng-meter-play{color:inherit}.ng-meter-digit.ng-meter-play::before{display:none!important}}
+</style><script>(function(){
+const root=document.querySelector("body"),selector="#count";if(!root||!window.MutationObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+let scheduled=false;function scan(){scheduled=false;const rectH=window.innerHeight||800;let budget=240;
+ for(const box of root.querySelectorAll(selector)){
+  const r=box.getBoundingClientRect();if(r.bottom<0||r.top>rectH+100||!r.width||!r.height)continue;
+  const walk=document.createTreeWalker(box,NodeFilter.SHOW_TEXT);const texts=[];while(walk.nextNode()){const n=walk.currentNode;if(n.parentElement&&!n.parentElement.closest('.ng-meter-number')&&n.nodeValue.match(/\d/))texts.push(n);}
+  for(const n of texts){if(!n.isConnected||budget<1)continue;const value=n.nodeValue;const pat=/\d[\d,]*(?:\.\d+)?(?=\s*(?:건|개|호|종|행|%|kg|톤))/g;
+   let hits=Array.from(value.matchAll(pat));if(!hits.length&&/^[\d,]+(?:\.\d+)?$/.test(value.trim())&&/^(?:건|개|호|종|행|%|kg|톤)/.test((n.nextSibling?.textContent||'').trim())){hits=Array.from(value.matchAll(/\d[\d,]*(?:\.\d+)?/g));}if(!hits.length)continue;
+   const frag=document.createDocumentFragment();let last=0;const ink=getComputedStyle(n.parentElement).color;
+   for(const m of hits){frag.append(document.createTextNode(value.slice(last,m.index)));const group=document.createElement('span');group.className='ng-meter-number';let i=0;for(const d of m[0]){if(!/\d/.test(d)||budget<=0){group.append(document.createTextNode(d));continue;}budget--;const e=document.createElement('span');e.className='ng-meter-digit ng-meter-play';e.textContent=d;e.style.setProperty('--ng-meter-ink',ink);e.style.setProperty('--ng-meter-end',('-'+d+'em'));e.style.setProperty('--ng-meter-delay',Math.min(i++*25,110)+'ms');e.addEventListener('animationend',()=>e.classList.remove('ng-meter-play'),{once:true});setTimeout(()=>e.classList.remove('ng-meter-play'),760);group.append(e);}frag.append(group);last=m.index+m[0].length;}
+   frag.append(document.createTextNode(value.slice(last)));n.replaceWith(frag);
+  }
+ }
+}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(scan);}}
+new MutationObserver(schedule).observe(root,{childList:true,subtree:true,characterData:true});window.addEventListener('scroll',schedule,{passive:true});schedule();
+})();</script>
 </body>
 </html>
